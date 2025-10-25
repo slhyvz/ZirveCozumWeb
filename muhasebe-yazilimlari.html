@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhasebe Yazılımları - Zirve Çözüm</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* Simple Content Section */
+    .content-section {
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 20px;
+      background: transparent;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .content-section::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: #fd7e14;
+      border-radius: 2px;
+    }
+
+    .content-container {
+      max-width: 800px;
+      text-align: center;
+    }
+
+    .content-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 25px;
+      line-height: 1.2;
+      transition: all 0.3s ease;
+    }
+
+    .content-title .highlight {
+      color: #fd7e14;
+    }
+
+    .content-text {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      line-height: 1.6;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      transition: all 0.3s ease;
+    }
+
+    .content-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #fd7e14;
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(253, 126, 20, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #e8690b;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(253, 126, 20, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--bg-primary);
+      color: #fd7e14;
+      padding: 15px 30px;
+      border: 2px solid #fd7e14;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #fd7e14;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Products Section */
+    .products-section {
+      padding: 80px 20px;
+      background: transparent;
+    }
+
+    .products-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .products-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 50px;
+      transition: all 0.3s ease;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 20px;
+      margin-top: 50px;
+    }
+
+    .product-card {
+      background: #fd7e14;
+      border-radius: 12px;
+      padding: 25px 20px;
+      text-align: center;
+      box-shadow: 0 8px 25px rgba(253, 126, 20, 0.3);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      min-height: 350px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(253, 126, 20, 0.4);
+    }
+
+    .product-icon {
+      width: 60px;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      font-size: 1.5rem;
+      color: white;
+      position: relative;
+      z-index: 1;
+    }
+
+    .product-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: white;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .product-description {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.5;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .product-features {
+      list-style: none;
+      margin-bottom: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .product-features li {
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .product-features li::before {
+      content: '✓';
+      color: white;
+      font-weight: bold;
+    }
+
+    .product-btn {
+      background: white;
+      color: #fd7e14;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .product-btn:hover {
+      background: rgba(255, 255, 255, 0.9);
+      transform: translateY(-2px);
+    }
+
+    /* Technical Features Section */
+    .tech-features-section {
+      padding: 80px 20px;
+      background: var(--bg-secondary);
+    }
+
+    .tech-features-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .tech-features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-top: 50px;
+    }
+
+    .tech-feature-card {
+      background: var(--bg-primary);
+      border-radius: 12px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(253, 126, 20, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tech-feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #fd7e14, #ff8c00);
+    }
+
+    .tech-feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(253, 126, 20, 0.2);
+    }
+
+    .tech-feature-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #fd7e14, #ff8c00);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      font-size: 2rem;
+      color: white;
+      position: relative;
+    }
+
+    .tech-feature-icon::after {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: -5px;
+      right: -5px;
+      bottom: -5px;
+      background: linear-gradient(135deg, #fd7e14, #ff8c00);
+      border-radius: 50%;
+      opacity: 0.3;
+      z-index: -1;
+    }
+
+    .tech-feature-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .tech-feature-description {
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 25px;
+      transition: all 0.3s ease;
+    }
+
+    .tech-feature-list {
+      list-style: none;
+      text-align: left;
+    }
+
+    .tech-feature-list li {
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .tech-feature-list li::before {
+      content: '✓';
+      color: #fd7e14;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    .tech-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      margin-top: 60px;
+    }
+
+    .tech-stat-item {
+      text-align: center;
+      padding: 30px 20px;
+      background: var(--bg-primary);
+      border-radius: 12px;
+      border: 1px solid rgba(253, 126, 20, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .tech-stat-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(253, 126, 20, 0.15);
+    }
+
+    .tech-stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #fd7e14;
+      margin-bottom: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .tech-stat-label {
+      color: var(--text-secondary);
+      font-size: 1rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      padding: 80px 20px;
+      background: var(--bg-primary);
+    }
+
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(253, 126, 20, 0.1);
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .faq-item:hover {
+      box-shadow: 0 4px 15px rgba(253, 126, 20, 0.1);
+    }
+
+    .faq-question {
+      padding: 25px 30px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-secondary);
+      transition: all 0.3s ease;
+      border: none;
+      width: 100%;
+      text-align: left;
+    }
+
+    .faq-question:hover {
+      background: rgba(253, 126, 20, 0.05);
+    }
+
+    .faq-question.active {
+      background: rgba(253, 126, 20, 0.1);
+    }
+
+    .faq-question h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0;
+      transition: all 0.3s ease;
+    }
+
+    .faq-question.active h3 {
+      color: #fd7e14;
+    }
+
+    .faq-icon {
+      color: #fd7e14;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+      min-width: 20px;
+    }
+
+    .faq-question.active .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      background: var(--bg-primary);
+    }
+
+    .faq-answer.active {
+      max-height: 200px;
+    }
+
+    .faq-answer-content {
+      padding: 0 30px 25px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1400px) {
+      .products-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 1200px) {
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 1200px) {
+      .tech-features-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+      }
+
+      .tech-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .content-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .products-title {
+        font-size: 2rem;
+      }
+
+      .tech-features-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .tech-stats {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <img src="logo/zirveyenilogo.png" alt="Zirve Çözüm Logo" class="logo-img" />
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Ana Sayfa</a>
+        <div class="nav-dropdown">
+          <a href="#" class="nav-link dropdown-toggle">
+            Hizmetler
+            <i class="fas fa-chevron-down"></i>
+          </a>
+          <div class="dropdown-menu">
+            <a href="web-gelistirme.html" class="dropdown-item">
+              <i class="fas fa-code"></i>
+              <span>Web Geliştirme</span>
+            </a>
+            <a href="muhasebe-yazilimlari.html" class="dropdown-item">
+              <i class="fas fa-calculator"></i>
+              <span>Muhasebe Yazılımları</span>
+            </a>
+            <a href="mobil-uygulama.html" class="dropdown-item">
+              <i class="fas fa-mobile-alt"></i>
+              <span>Mobil Uygulama</span>
+            </a>
+            <a href="bulut-cozumleri.html" class="dropdown-item">
+              <i class="fas fa-cloud"></i>
+              <span>Bulut Çözümleri</span>
+            </a>
+            <a href="donanim-urunleri.html" class="dropdown-item">
+              <i class="fas fa-desktop"></i>
+              <span>Donanım Ürünleri</span>
+            </a>
+            <a href="siber-guvenlik.html" class="dropdown-item">
+              <i class="fas fa-shield-alt"></i>
+              <span>Siber Güvenlik</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="hizmetler.html" class="dropdown-item">
+              <i class="fas fa-th-large"></i>
+              <span>Tüm Hizmetler</span>
+            </a>
+          </div>
+        </div>
+        <a href="kariyer.html" class="nav-link">Kariyer</a>
+        <a href="portfolyo.html" class="nav-link">Portföy</a>
+        <a href="kurumsal.html" class="nav-link">Kurumsal</a>
+      </div>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+        </button>
+        <button class="contact-btn">İletişim <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+        <!-- Content Section -->
+    <section class="content-section">
+      <div class="content-container">
+        <h1 class="content-title">
+          Muhasebe <span class="highlight">Yazılımları</span><br>
+          Profesyonel Çözümler
+        </h1>
+        
+        <p class="content-text">
+          Logo Tiger, Logo Netsis ve diğer muhasebe programları için özel entegrasyonlar, 
+          e-dönüşüm çözümleri ve teknik destek hizmetleri sunuyoruz.
+        </p>
+        
+        <div class="content-buttons">
+          <a href="#products" class="btn-primary">
+            <i class="fas fa-cube"></i>
+            Ürünleri İncele
+          </a>
+          <a href="#contact" class="btn-secondary">
+            <i class="fas fa-headset"></i>
+            Destek Al
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+      <div class="products-container">
+        <h2 class="products-title">Muhasebe Yazılım Çözümlerimiz</h2>
+        
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="product-icon">
+              <i class="fas fa-calculator"></i>
+            </div>
+            <h3 class="product-title">Logo Tiger</h3>
+            <p class="product-description">
+              KOBİ'ler için geliştirilmiş, kullanımı kolay ve güvenilir muhasebe yazılımı.
+            </p>
+            <ul class="product-features">
+              <li>Genel Muhasebe</li>
+              <li>Fatura Yönetimi</li>
+              <li>Stok Takibi</li>
+              <li>Raporlama</li>
+            </ul>
+            <a href="logo-tiger.html" class="product-btn">
+              <i class="fas fa-arrow-right"></i>
+              Detayları İncele
+            </a>
+          </div>
+
+          <div class="product-card">
+            <div class="product-icon">
+              <i class="fas fa-building"></i>
+            </div>
+            <h3 class="product-title">Logo Netsis</h3>
+            <p class="product-description">
+              Büyük işletmeler için kapsamlı ERP çözümü ve entegre muhasebe sistemi.
+            </p>
+            <ul class="product-features">
+              <li>ERP Modülleri</li>
+              <li>Finansal Yönetim</li>
+              <li>İnsan Kaynakları</li>
+              <li>Üretim Planlama</li>
+            </ul>
+            <a href="logo-netsis.html" class="product-btn">
+              <i class="fas fa-arrow-right"></i>
+              Detayları İncele
+            </a>
+          </div>
+
+          <div class="product-card">
+            <div class="product-icon">
+              <i class="fas fa-cloud"></i>
+            </div>
+            <h3 class="product-title">Logo Bulut ERP</h3>
+            <p class="product-description">
+              Bulut tabanlı modern ERP çözümü ile her yerden erişim ve güvenli veri yönetimi.
+            </p>
+            <ul class="product-features">
+              <li>Bulut Tabanlı</li>
+              <li>7/24 Erişim</li>
+              <li>Otomatik Yedekleme</li>
+              <li>Güvenli Altyapı</li>
+            </ul>
+            <a href="logo-bulut-erp.html" class="product-btn">
+              <i class="fas fa-arrow-right"></i>
+              Detayları İncele
+            </a>
+          </div>
+
+          <div class="product-card">
+            <div class="product-icon">
+              <i class="fas fa-cogs"></i>
+            </div>
+            <h3 class="product-title">Entegrasyon Çözümleri</h3>
+            <p class="product-description">
+              E-fatura, e-irsaliye, banka entegrasyonları ve özel raporlama modülleri.
+            </p>
+            <ul class="product-features">
+              <li>E-Fatura Entegrasyonu</li>
+              <li>Banka Entegrasyonu</li>
+              <li>Özel Raporlama</li>
+              <li>API Desteği</li>
+            </ul>
+            <a href="#" class="product-btn">
+              <i class="fas fa-arrow-right"></i>
+              Detayları İncele
+            </a>
+          </div>
+
+          <div class="product-card">
+            <div class="product-icon">
+              <i class="fas fa-headset"></i>
+            </div>
+            <h3 class="product-title">Teknik Destek</h3>
+            <p class="product-description">
+              7/24 teknik destek hizmeti ile yazılımlarınızın sorunsuz çalışmasını sağlıyoruz.
+            </p>
+            <ul class="product-features">
+              <li>7/24 Destek</li>
+              <li>Uzaktan Erişim</li>
+              <li>Eğitim Hizmetleri</li>
+              <li>Danışmanlık</li>
+            </ul>
+            <a href="#" class="product-btn">
+              <i class="fas fa-arrow-right"></i>
+              Destek Al
+            </a>
+          </div>
+
+          <div class="product-card">
+            <div class="product-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3 class="product-title">Güvenlik Çözümleri</h3>
+            <p class="product-description">
+              Veri güvenliği ve siber güvenlik çözümleri ile işletmenizi koruyoruz.
+            </p>
+            <ul class="product-features">
+              <li>Veri Şifreleme</li>
+              <li>Güvenlik Duvarı</li>
+              <li>Yedekleme Sistemleri</li>
+              <li>Güvenlik Denetimi</li>
+            </ul>
+            <a href="#" class="product-btn">
+              <i class="fas fa-arrow-right"></i>
+              Detayları İncele
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Features Section -->
+    <section class="tech-features-section">
+      <div class="tech-features-container">
+        <h2 class="section-title">Teknik Özellikler ve Güvenlik</h2>
+        
+        <div class="tech-features-grid">
+          <div class="tech-feature-card">
+            <div class="tech-feature-icon">
+              <i class="fas fa-plug"></i>
+            </div>
+            <h3 class="tech-feature-title">Gelişmiş Entegrasyonlar</h3>
+            <p class="tech-feature-description">
+              Logo Tiger ve Netsis ile tam uyumlu, kesintisiz veri akışı sağlayan entegrasyon çözümleri.
+            </p>
+            <ul class="tech-feature-list">
+              <li>E-Fatura Entegrasyonu</li>
+              <li>Banka API Bağlantıları</li>
+              <li>E-İrsaliye Sistemi</li>
+              <li>E-Arşiv Entegrasyonu</li>
+              <li>MERSİS Bağlantısı</li>
+            </ul>
+          </div>
+
+          <div class="tech-feature-card">
+            <div class="tech-feature-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3 class="tech-feature-title">Güvenlik Standartları</h3>
+            <p class="tech-feature-description">
+              En yüksek güvenlik standartları ile verilerinizi koruyoruz ve KVKK uyumluluğu sağlıyoruz.
+            </p>
+            <ul class="tech-feature-list">
+              <li>SSL/TLS Şifreleme</li>
+              <li>KVKK Uyumluluğu</li>
+              <li>Veri Yedekleme</li>
+              <li>Güvenlik Duvarı</li>
+              <li>Erişim Kontrolü</li>
+            </ul>
+          </div>
+
+          <div class="tech-feature-card">
+            <div class="tech-feature-icon">
+              <i class="fas fa-tachometer-alt"></i>
+            </div>
+            <h3 class="tech-feature-title">Performans Optimizasyonu</h3>
+            <p class="tech-feature-description">
+              Hızlı ve verimli çalışan sistemler ile iş süreçlerinizi optimize ediyoruz.
+            </p>
+            <ul class="tech-feature-list">
+              <li>99.9% Uptime Garantisi</li>
+              <li>Hızlı Veri İşleme</li>
+              <li>Otomatik Yedekleme</li>
+              <li>Load Balancing</li>
+              <li>CDN Desteği</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tech-stats">
+          <div class="tech-stat-item">
+            <div class="tech-stat-number">99.9%</div>
+            <div class="tech-stat-label">Sistem Uptime</div>
+          </div>
+          <div class="tech-stat-item">
+            <div class="tech-stat-number">500+</div>
+            <div class="tech-stat-label">Başarılı Entegrasyon</div>
+          </div>
+          <div class="tech-stat-item">
+            <div class="tech-stat-number">24/7</div>
+            <div class="tech-stat-label">Teknik Destek</div>
+          </div>
+          <div class="tech-stat-item">
+            <div class="tech-stat-number">15+</div>
+            <div class="tech-stat-label">Yıllık Deneyim</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq-section">
+      <div class="faq-container">
+        <h2 class="section-title">Sık Sorulan Sorular</h2>
+        
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question">
+              <h3>Logo Tiger entegrasyonu ne kadar sürer?</h3>
+              <i class="fas fa-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Logo Tiger entegrasyonu genellikle 2-3 iş günü içerisinde tamamlanır. Kurulum süresi, mevcut sisteminizin karmaşıklığına ve entegre edilecek modüllerin sayısına göre değişebilir. Detaylı bilgi için bizimle iletişime geçebilirsiniz.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <h3>E-fatura entegrasyonu için hangi belgeler gerekli?</h3>
+              <i class="fas fa-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                E-fatura entegrasyonu için şirket ticaret sicil gazetesi, vergi levhası, yetkili kişi kimlik fotokopisi ve e-fatura başvuru formu gereklidir. Tüm belgelerin dijital kopyalarını bizimle paylaşabilirsiniz.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <h3>Teknik destek hizmeti nasıl çalışır?</h3>
+              <i class="fas fa-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Teknik destek hizmetimiz 7/24 aktif durumdadır. Telefon, e-posta ve uzaktan erişim yoluyla destek sağlıyoruz. Acil durumlar için öncelikli destek hattımız mevcuttur. Ortalama yanıt süremiz 30 dakikadır.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <h3>Verilerim güvende mi? Yedekleme nasıl yapılıyor?</h3>
+              <i class="fas fa-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Verileriniz tamamen güvendedir. Günlük otomatik yedekleme, SSL şifreleme ve KVKK uyumluluğu ile verilerinizi koruyoruz. Yedeklemeler farklı lokasyonlarda saklanır ve 30 gün boyunca erişilebilir durumda tutulur.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <h3>Logo Netsis ile uyumluluk sorunu yaşar mıyım?</h3>
+              <i class="fas fa-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Logo Netsis'in tüm versiyonları ile tam uyumlu çalışıyoruz. Entegrasyon öncesi sistem analizi yaparak uyumluluk testlerini gerçekleştiriyoruz. Herhangi bir sorun yaşanması durumunda ücretsiz düzeltme hizmeti sunuyoruz.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <h3>Fiyatlandırma nasıl belirleniyor?</h3>
+              <i class="fas fa-chevron-down faq-icon"></i>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-content">
+                Fiyatlandırma, entegre edilecek modüllerin sayısına, kullanıcı sayısına ve özel gereksinimlerinize göre belirlenir. Ücretsiz keşif hizmeti ile size özel fiyat teklifi sunuyoruz. Aylık veya yıllık ödeme seçenekleri mevcuttur.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-main">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <img src="logo/zirveyenilogo.png" alt="Zirve Çözüm Logo" class="footer-logo-img" />
+            <h3>Zirve Çözüm</h3>
+          </div>
+          <p class="footer-description">10+ yıllık deneyimimizle işletmenizin dijital dönüşümünde güvenilir partneriniz olmaya devam ediyoruz.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4 class="footer-title">Hizmetlerimiz</h4>
+          <ul class="footer-links">
+            <li><a href="#">Web Geliştirme</a></li>
+            <li><a href="#">Mobil Uygulama</a></li>
+            <li><a href="#">Muhasebe Yazılımları</a></li>
+            <li><a href="#">Bulut Çözümleri</a></li>
+            <li><a href="#">Donanım Ürünleri</a></li>
+            <li><a href="#">Siber Güvenlik</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4 class="footer-title">Şirket</h4>
+          <ul class="footer-links">
+            <li><a href="#">Hakkımızda</a></li>
+            <li><a href="#">Ekibimiz</a></li>
+            <li><a href="#">Kariyer</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Haberler</a></li>
+            <li><a href="#">SSS</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4 class="footer-title">İletişim</h4>
+          <div class="contact-info">
+            <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Kültür, Kültür İş Mrk. altı no:3<br />72060 Batman Merkez/Batman</span></div>
+            <div class="contact-item"><i class="fas fa-phone"></i><span>0552 780 40 93</span></div>
+            <div class="contact-item"><i class="fas fa-envelope"></i><span>info@zirvecozum.com</span></div>
+            <div class="contact-item"><i class="fas fa-clock"></i><span>Pazartesi - Cuma: 09:00 - 18:00</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="newsletter-section">
+        <div class="newsletter-content">
+          <h4>Güncel Kalın</h4>
+          <p>Teknoloji haberleri ve güncellemeler için bültenimize abone olun.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="E-posta adresiniz" class="newsletter-input" />
+            <button class="newsletter-btn"><i class="fas fa-paper-plane"></i> Abone Ol</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <p>&copy; 2024 Zirve Çözüm. Tüm hakları saklıdır.</p>
+          <div class="footer-bottom-links">
+            <a href="#">Gizlilik Politikası</a>
+            <a href="#">Kullanım Şartları</a>
+            <a href="#">Çerez Politikası</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logo Netsis - Zirve Çözüm</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* Hero Section */
+    .hero-section {
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 20px;
+      background: transparent;
+      transition: all 0.3s ease;
+    }
+
+    .hero-container {
+      max-width: 1200px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-content {
+      text-align: left;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 25px;
+      line-height: 1.2;
+      transition: all 0.3s ease;
+    }
+
+    .hero-title .highlight {
+      color: #fd7e14;
+    }
+
+    .hero-text {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      line-height: 1.6;
+      transition: all 0.3s ease;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-logo {
+      max-width: 400px;
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .hero-logo:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-primary {
+      background: #fd7e14;
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(253, 126, 20, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #e8690b;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(253, 126, 20, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--bg-primary);
+      color: #fd7e14;
+      padding: 15px 30px;
+      border: 2px solid #fd7e14;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #fd7e14;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Features Section */
+    .features-section {
+      padding: 80px 20px;
+      background: var(--bg-secondary);
+    }
+
+    .features-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+    }
+
+    .feature-card {
+      background: var(--bg-primary);
+      border-radius: 15px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(253, 126, 20, 0.1);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(253, 126, 20, 0.2);
+    }
+
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #fd7e14, #ff8c00);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      font-size: 2rem;
+      color: white;
+    }
+
+    .feature-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 15px;
+    }
+
+    .feature-text {
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Pricing Section */
+    .pricing-section {
+      padding: 80px 20px;
+      background: var(--bg-primary);
+    }
+
+    .pricing-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 30px;
+      margin-top: 60px;
+    }
+
+    .pricing-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--navbar-border);
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pricing-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      border-color: rgba(253, 126, 20, 0.3);
+    }
+
+    .pricing-card.recommended {
+      border-color: #fd7e14;
+      transform: scale(1.05);
+    }
+
+    .recommend-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #fd7e14;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .currency {
+      font-size: 1.5rem;
+      color: #fd7e14;
+    }
+
+    .amount {
+      color: #fd7e14;
+    }
+
+    .period {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .plan-badge {
+      display: inline-block;
+      background: rgba(253, 126, 20, 0.1);
+      color: #fd7e14;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 30px;
+      border: 1px solid rgba(253, 126, 20, 0.2);
+    }
+
+    .feat {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 30px 0;
+    }
+
+    .feat li {
+      padding: 12px 0;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1rem;
+    }
+
+    .feat li i {
+      color: #fd7e14;
+      font-size: 16px;
+      width: 20px;
+      text-align: center;
+    }
+
+    .feat li.off {
+      color: #999;
+    }
+
+    .feat li.off i {
+      color: #999;
+    }
+
+    .pricing-actions {
+      margin-top: 30px;
+    }
+
+    .btn-fill {
+      background: #fd7e14;
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(253, 126, 20, 0.3);
+    }
+
+    .btn-fill:hover {
+      background: #e8690b;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(253, 126, 20, 0.4);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-card.recommended {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <img src="logo/zirveyenilogo.png" alt="Zirve Çözüm Logo" class="logo-img" />
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Ana Sayfa</a>
+        <div class="nav-dropdown">
+          <a href="#" class="nav-link dropdown-toggle">
+            Hizmetler
+            <i class="fas fa-chevron-down"></i>
+          </a>
+          <div class="dropdown-menu">
+            <a href="web-gelistirme.html" class="dropdown-item">
+              <i class="fas fa-code"></i>
+              <span>Web Geliştirme</span>
+            </a>
+            <a href="muhasebe-yazilimlari.html" class="dropdown-item">
+              <i class="fas fa-calculator"></i>
+              <span>Muhasebe Yazılımları</span>
+            </a>
+            <a href="mobil-uygulama.html" class="dropdown-item">
+              <i class="fas fa-mobile-alt"></i>
+              <span>Mobil Uygulama</span>
+            </a>
+            <a href="bulut-cozumleri.html" class="dropdown-item">
+              <i class="fas fa-cloud"></i>
+              <span>Bulut Çözümleri</span>
+            </a>
+            <a href="donanim-urunleri.html" class="dropdown-item">
+              <i class="fas fa-desktop"></i>
+              <span>Donanım Ürünleri</span>
+            </a>
+            <a href="siber-guvenlik.html" class="dropdown-item">
+              <i class="fas fa-shield-alt"></i>
+              <span>Siber Güvenlik</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="hizmetler.html" class="dropdown-item">
+              <i class="fas fa-th-large"></i>
+              <span>Tüm Hizmetler</span>
+            </a>
+          </div>
+        </div>
+        <a href="kariyer.html" class="nav-link">Kariyer</a>
+        <a href="portfolyo.html" class="nav-link">Portföy</a>
+        <a href="kurumsal.html" class="nav-link">Kurumsal</a>
+      </div>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+        </button>
+        <button class="contact-btn">İletişim <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-container">
+        <div class="hero-content">
+          <h1 class="hero-title">
+            <span class="highlight">Logo Netsis</span> Entegrasyon Çözümleri
+          </h1>
+          
+          <p class="hero-text">
+            Büyük işletmeler için kapsamlı ERP çözümü ve entegre muhasebe sistemi. 
+            Logo Netsis entegrasyon çözümlerimiz ile iş süreçlerinizi optimize edin.
+          </p>
+          
+          <div class="hero-buttons">
+            <a href="#pricing" class="btn-primary">
+              <i class="fas fa-tags"></i>
+              Fiyat Teklifi Al
+            </a>
+            <a href="#features" class="btn-secondary">
+              <i class="fas fa-cogs"></i>
+              Özellikler
+            </a>
+          </div>
+        </div>
+        
+        <div class="hero-visual">
+          <img src="logo/logoyazilimlogo.jpg" alt="Logo Yazılım Logo" class="hero-logo">
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+      <div class="features-container">
+        <h2 class="section-title">Logo Netsis Özellikleri</h2>
+        
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-building"></i>
+            </div>
+            <h3 class="feature-title">ERP Modülleri</h3>
+            <p class="feature-text">
+              Kapsamlı ERP modülleri ile işletmenizin tüm süreçlerini tek platformda yönetin. 
+              Finans, üretim, satış ve satın alma modülleri.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <h3 class="feature-title">Finansal Yönetim</h3>
+            <p class="feature-text">
+              Gelişmiş finansal yönetim araçları ile bütçe planlama, 
+              nakit akışı yönetimi ve finansal raporlama.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <h3 class="feature-title">İnsan Kaynakları</h3>
+            <p class="feature-text">
+              Personel yönetimi, bordro hesaplama, izin takibi ve 
+              performans değerlendirme modülleri.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-industry"></i>
+            </div>
+            <h3 class="feature-title">Üretim Planlama</h3>
+            <p class="feature-text">
+              Üretim planlama, stok yönetimi, kalite kontrol ve 
+              tedarik zinciri yönetimi çözümleri.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-chart-bar"></i>
+            </div>
+            <h3 class="feature-title">Raporlama</h3>
+            <p class="feature-text">
+              Detaylı raporlama araçları ile işletmenizin performansını 
+              analiz edin ve stratejik kararlar alın.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3 class="feature-title">Güvenlik</h3>
+            <p class="feature-text">
+              Gelişmiş güvenlik özellikleri ile verilerinizi koruyun. 
+              Kullanıcı yetkilendirme ve erişim kontrolü.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="pricing">
+      <div class="pricing-container">
+        <h2 class="section-title">Logo Netsis Paketleri</h2>
+        
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <div class="price"><span class="currency">₺</span><span class="amount">50.000</span> <span class="period">/ başlangıç</span></div>
+            <div class="plan-badge">Temel ERP</div>
+            <ul class="feat">
+              <li><i class="fas fa-check"></i> Finansal Yönetim</li>
+              <li><i class="fas fa-check"></i> Satış Yönetimi</li>
+              <li><i class="fas fa-check"></i> Satın Alma</li>
+              <li><i class="fas fa-check"></i> Stok Yönetimi</li>
+              <li><i class="fas fa-check"></i> Temel Raporlama</li>
+              <li class="off"><i class="fas fa-times"></i> Üretim Modülü</li>
+              <li class="off"><i class="fas fa-times"></i> İnsan Kaynakları</li>
+              <li class="off"><i class="fas fa-times"></i> Gelişmiş Analitik</li>
+            </ul>
+            <div class="pricing-actions">
+              <button class="btn-fill">Teklif Al</button>
+            </div>
+          </div>
+
+          <div class="pricing-card recommended">
+            <div class="recommend-badge">Önerilen</div>
+            <div class="price"><span class="currency">₺</span><span class="amount">75.000</span> <span class="period">/ başlangıç</span></div>
+            <div class="plan-badge">Profesyonel ERP</div>
+            <ul class="feat">
+              <li><i class="fas fa-check"></i> Tüm Temel Modüller</li>
+              <li><i class="fas fa-check"></i> Üretim Planlama</li>
+              <li><i class="fas fa-check"></i> İnsan Kaynakları</li>
+              <li><i class="fas fa-check"></i> Kalite Yönetimi</li>
+              <li><i class="fas fa-check"></i> Gelişmiş Raporlama</li>
+              <li><i class="fas fa-check"></i> Çoklu Şube Desteği</li>
+              <li><i class="fas fa-check"></i> API Entegrasyonu</li>
+              <li><i class="fas fa-check"></i> Öncelikli Destek</li>
+            </ul>
+            <div class="pricing-actions">
+              <button class="btn-fill">Teklif Al</button>
+            </div>
+          </div>
+
+          <div class="pricing-card">
+            <div class="price"><span class="currency">₺</span><span class="amount">120.000</span> <span class="period">/ başlangıç</span></div>
+            <div class="plan-badge">Enterprise ERP</div>
+            <ul class="feat">
+              <li><i class="fas fa-check"></i> Tüm Profesyonel Özellikler</li>
+              <li><i class="fas fa-check"></i> Çoklu Dil Desteği</li>
+              <li><i class="fas fa-check"></i> Gelişmiş Analitik</li>
+              <li><i class="fas fa-check"></i> Özel Modül Geliştirme</li>
+              <li><i class="fas fa-check"></i> 7/24 Teknik Destek</li>
+              <li><i class="fas fa-check"></i> SLA Garantisi</li>
+            </ul>
+            <div class="pricing-actions">
+              <button class="btn-fill">Teklif Al</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-main">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <img src="logo/zirveyenilogo.png" alt="Zirve Çözüm Logo" class="footer-logo-img" />
+            <h3>Zirve Çözüm</h3>
+          </div>
+          <p class="footer-description">
+            10+ yıllık deneyimimizle işletmenizin dijital dönüşümünde güvenilir partneriniz olmaya devam ediyoruz.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-link">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i class="fab fa-youtube"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h4 class="footer-title">Hizmetlerimiz</h4>
+          <ul class="footer-links">
+            <li><a href="#">Web Geliştirme</a></li>
+            <li><a href="#">Mobil Uygulama</a></li>
+            <li><a href="#">Muhasebe Yazılımları</a></li>
+            <li><a href="#">Bulut Çözümleri</a></li>
+            <li><a href="#">Donanım Ürünleri</a></li>
+            <li><a href="#">Siber Güvenlik</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4 class="footer-title">Şirket</h4>
+          <ul class="footer-links">
+            <li><a href="#">Hakkımızda</a></li>
+            <li><a href="#">Ekibimiz</a></li>
+            <li><a href="#">Kariyer</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Haberler</a></li>
+            <li><a href="#">SSS</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4 class="footer-title">İletişim</h4>
+          <div class="contact-info">
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Merkez Mah. Teknoloji Cad. No:123<br>Ankara, Türkiye</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <span>+90 555 123 45 67</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <span>info@zirvecozum.com</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-clock"></i>
+              <span>Pazartesi - Cuma: 09:00 - 18:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Newsletter Section -->
+      <div class="newsletter-section">
+        <div class="newsletter-content">
+          <h4>Güncel Kalın</h4>
+          <p>Teknoloji haberleri ve güncellemeler için bültenimize abone olun.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="E-posta adresiniz" class="newsletter-input">
+            <button class="newsletter-btn">
+              <i class="fas fa-paper-plane"></i>
+              Abone Ol
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <p>&copy; 2024 Zirve Çözüm. Tüm hakları saklıdır.</p>
+          <div class="footer-bottom-links">
+            <a href="#">Gizlilik Politikası</a>
+            <a href="#">Kullanım Şartları</a>
+            <a href="#">Çerez Politikası</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

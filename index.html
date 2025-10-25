@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zirve Çözüm</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Logo Section -->
+            <div class="nav-logo">
+                <img src="logo/zirveyenilogo.png" alt="Zirve Çözüm Logo" class="logo-img">
+            </div>
+            
+            <!-- Navigation Links -->
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Ana Sayfa</a>
+                <div class="nav-dropdown">
+                    <a href="#" class="nav-link dropdown-toggle">
+                        Hizmetler
+                        <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="web-gelistirme.html" class="dropdown-item">
+                            <i class="fas fa-code"></i>
+                            <span>Web Geliştirme</span>
+                        </a>
+                        <a href="muhasebe-yazilimlari.html" class="dropdown-item">
+                            <i class="fas fa-calculator"></i>
+                            <span>Muhasebe Yazılımları</span>
+                        </a>
+                        <a href="mobil-uygulama.html" class="dropdown-item">
+                            <i class="fas fa-mobile-alt"></i>
+                            <span>Mobil Uygulama</span>
+                        </a>
+                        <a href="bulut-cozumleri.html" class="dropdown-item">
+                            <i class="fas fa-cloud"></i>
+                            <span>Bulut Çözümleri</span>
+                        </a>
+                        <a href="siber-guvenlik.html" class="dropdown-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Siber Güvenlik</span>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="hizmetler.html" class="dropdown-item">
+                            <i class="fas fa-th-large"></i>
+                            <span>Tüm Hizmetler</span>
+                        </a>
+                    </div>
+                </div>
+                <a href="kariyer.html" class="nav-link">Kariyer</a>
+                <a href="portfolyo.html" class="nav-link">Portföy</a>
+                <a href="kurumsal.html" class="nav-link">Kurumsal</a>
+            </div>
+            
+            <!-- Right Side Elements -->
+            <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button class="contact-btn">
+                    İletişim
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i>
+                    <span>Yazılım Çözümleri</span>
+                </div>
+                
+                <h1 class="hero-title">
+                    <span class="gradient-text">Zirve Çözüm</span> ile
+                    <br>Geleceği Şekillendirin
+                </h1>
+                
+                <p class="hero-description">
+                    Modern teknoloji çözümleri ile işletmenizi dijital dünyada zirveye taşıyoruz. 
+                    Yazılım geliştirme, web tasarım ve teknoloji danışmanlığında uzman ekibimizle 
+                    yanınızdayız.
+                </p>
+                
+                <div class="hero-buttons">
+                    <button class="btn-primary">
+                        <i class="fas fa-rocket"></i>
+                        Hizmetlerimizi Keşfedin
+                    </button>
+                    <button class="btn-secondary">
+                        <i class="fas fa-play"></i>
+                        Tanıtım Videosu
+                    </button>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Mutlu Müşteri</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label">Tamamlanan Proje</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10+</div>
+                        <div class="stat-label">Yıllık Deneyim</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="hero-image">
+                    <div class="floating-card card-1">
+                        <i class="fas fa-code"></i>
+                        <span>Web Geliştirme</span>
+                    </div>
+                    <div class="floating-card card-2">
+                        <i class="fas fa-calculator"></i>
+                        <span>Muhasebe Programı</span>
+                    </div>
+                    <div class="floating-card card-3">
+                        <i class="fas fa-cloud"></i>
+                        <span>Bulut Çözümleri</span>
+                    </div>
+                    <div class="floating-card card-4">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Güvenlik</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="hero-scroll-indicator">
+            <div class="scroll-arrow">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="services-container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <i class="fas fa-cogs"></i>
+                    <span>Hizmetlerimiz</span>
+                </div>
+                <h2 class="section-title">
+                    Kapsamlı <span class="gradient-text">Teknoloji Çözümleri</span>
+                </h2>
+                <p class="section-description">
+                    İşletmenizin dijital dönüşümü için ihtiyacınız olan tüm teknoloji hizmetlerini sunuyoruz. 
+                    Modern teknolojiler ve uzman ekibimizle projelerinizi hayata geçiriyoruz.
+                </p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="service-title">Web Geliştirme</h3>
+                    <p class="service-description">
+                        Modern ve responsive web siteleri, e-ticaret platformları ve web uygulamaları geliştiriyoruz.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Responsive Tasarım</li>
+                        <li><i class="fas fa-check"></i> SEO Optimizasyonu</li>
+                        <li><i class="fas fa-check"></i> Hızlı Yükleme</li>
+                    </ul>
+                    <a href="web-gelistirme.html" class="service-btn">
+                        Detayları İncele
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3 class="service-title">Muhasebe Yazılımları</h3>
+                    <p class="service-description">
+                        Logo, Mikro ve diğer muhasebe programları için özel çözümler ve entegrasyonlar.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Logo Entegrasyonu</li>
+                        <li><i class="fas fa-check"></i> Mikro Çözümleri</li>
+                        <li><i class="fas fa-check"></i> Özel Raporlama</li>
+                    </ul>
+                    <a href="muhasebe-yazilimlari.html" class="service-btn">
+                        Detayları İncele
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="service-title">Mobil Uygulama</h3>
+                    <p class="service-description">
+                        iOS ve Android platformları için native ve cross-platform mobil uygulamalar.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> iOS & Android</li>
+                        <li><i class="fas fa-check"></i> Cross-Platform</li>
+                        <li><i class="fas fa-check"></i> App Store Optimizasyonu</li>
+                    </ul>
+                    <a href="mobil-uygulama.html" class="service-btn">
+                        Detayları İncele
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-cloud"></i>
+                    </div>
+                    <h3 class="service-title">Bulut Çözümleri</h3>
+                    <p class="service-description">
+                        AWS, Azure ve Google Cloud platformlarında güvenli ve ölçeklenebilir çözümler.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> AWS & Azure</li>
+                        <li><i class="fas fa-check"></i> Güvenli Hosting</li>
+                        <li><i class="fas fa-check"></i> Yedekleme Sistemleri</li>
+                    </ul>
+                    <a href="bulut-cozumleri.html" class="service-btn">
+                        Detayları İncele
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-desktop"></i>
+                    </div>
+                    <h3 class="service-title">Donanım Ürünleri</h3>
+                    <p class="service-description">
+                        Bilgisayar, yazıcı, network cihazları ve diğer teknoloji ürünlerinin satışı.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Bilgisayar Sistemleri</li>
+                        <li><i class="fas fa-check"></i> Network Cihazları</li>
+                        <li><i class="fas fa-check"></i> Teknik Servis</li>
+                    </ul>
+                    <a href="donanim-urunleri.html" class="service-btn">
+                        Detayları İncele
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="service-title">Siber Güvenlik</h3>
+                    <p class="service-description">
+                        Veri güvenliği, firewall yapılandırması ve güvenlik denetimi hizmetleri.
+                    </p>
+                    <ul class="service-features">
+                        <li><i class="fas fa-check"></i> Firewall Kurulumu</li>
+                        <li><i class="fas fa-check"></i> Veri Güvenliği</li>
+                        <li><i class="fas fa-check"></i> Güvenlik Denetimi</li>
+                    </ul>
+                    <a href="siber-guvenlik.html" class="service-btn">
+                        Detayları İncele
+                        <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-section" id="why">
+        <div class="why-choose-container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <i class="fas fa-star"></i>
+                    <span>Neden Bizi Seçmelisiniz?</span>
+                </div>
+                <h2 class="section-title">
+                    Kalite ve <span class="gradient-text">Güvenilirlik</span> Garantisi
+                </h2>
+                <p class="section-description">
+                    10+ yıllık deneyimimiz ve binlerce başarılı projemizle, işletmenizin dijital dönüşümünde 
+                    güvenilir partneriniz olmaya devam ediyoruz.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3 class="feature-title">Hızlı Teslimat</h3>
+                    <p class="feature-description">
+                        Projelerinizi zamanında ve kaliteli bir şekilde teslim ediyoruz. 
+                        Hızlı geliştirme süreçleri ile rekabette öne geçin.
+                    </p>
+                    <div class="feature-stats">
+                        <div class="stat">
+                            <span class="stat-number">%95</span>
+                            <span class="stat-label">Zamanında Teslimat</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3 class="feature-title">7/24 Teknik Destek</h3>
+                    <p class="feature-description">
+                        Teknik sorunlarınız için her zaman yanınızdayız. 
+                        Uzman ekibimiz 7/24 hizmetinizde.
+                    </p>
+                    <div class="feature-stats">
+                        <div class="stat">
+                            <span class="stat-number">24/7</span>
+                            <span class="stat-label">Destek Hizmeti</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-title">Güvenlik Garantisi</h3>
+                    <p class="feature-description">
+                        Verileriniz bizimle güvende. En son güvenlik teknolojileri ile 
+                        koruma altında.
+                    </p>
+                    <div class="feature-stats">
+                        <div class="stat">
+                            <span class="stat-number">%99.9</span>
+                            <span class="stat-label">Güvenlik Oranı</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-cog"></i>
+                    </div>
+                    <h3 class="feature-title">Modern Teknoloji</h3>
+                    <p class="feature-description">
+                        En güncel teknolojileri kullanarak geleceğe uyumlu 
+                        çözümler geliştiriyoruz.
+                    </p>
+                    <div class="feature-stats">
+                        <div class="stat">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Teknoloji</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <div class="cta-content">
+                    <h3>Projenizi Hayata Geçirmeye Hazır mısınız?</h3>
+                    <p>Ücretsiz danışmanlık için hemen iletişime geçin</p>
+                    <button class="cta-btn">
+                        <i class="fas fa-phone"></i>
+                        Ücretsiz Danışmanlık
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio-section" id="portfolio">
+        <div class="portfolio-container">
+            <div class="section-header">
+                <div class="section-badge">
+                    <i class="fas fa-trophy"></i>
+                    <span>Referanslarımız</span>
+                </div>
+                <h2 class="section-title">
+                    Başarı <span class="gradient-text">Hikayeleri</span>
+                </h2>
+                <p class="section-description">
+                    Binlerce başarılı projemiz ve mutlu müşterimizle sektörde güvenilir partneriniz olmaya devam ediyoruz.
+                </p>
+            </div>
+
+            <!-- Client Logos -->
+            <div class="client-logos">
+                <div class="logo-slider">
+                    <div class="logo-item">
+                        <div class="logo-placeholder">LOGO 1</div>
+                    </div>
+                    <div class="logo-item">
+                        <div class="logo-placeholder">LOGO 2</div>
+                    </div>
+                    <div class="logo-item">
+                        <div class="logo-placeholder">LOGO 3</div>
+                    </div>
+                    <div class="logo-item">
+                        <div class="logo-placeholder">LOGO 4</div>
+                    </div>
+                    <div class="logo-item">
+                        <div class="logo-placeholder">LOGO 5</div>
+                    </div>
+                    <div class="logo-item">
+                        <div class="logo-placeholder">LOGO 6</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portfolio Grid -->
+            <div class="portfolio-grid">
+                <div class="portfolio-card">
+                    <div class="portfolio-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <div class="portfolio-overlay">
+                            <div class="overlay-content">
+                                <h4>E-Ticaret Platformu</h4>
+                                <p>Modern ve kullanıcı dostu e-ticaret çözümü</p>
+                                <button class="view-project-btn">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    Projeyi İncele
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>ABC Şirketi E-Ticaret</h3>
+                        <p>Web Geliştirme, E-Ticaret</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">React</span>
+                            <span class="tag">Node.js</span>
+                            <span class="tag">MongoDB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-card">
+                    <div class="portfolio-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="portfolio-overlay">
+                            <div class="overlay-content">
+                                <h4>Mobil Uygulama</h4>
+                                <p>iOS ve Android için native uygulama</p>
+                                <button class="view-project-btn">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    Projeyi İncele
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>XYZ Mobil App</h3>
+                        <p>Mobil Uygulama, Cross-Platform</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">React Native</span>
+                            <span class="tag">Firebase</span>
+                            <span class="tag">Redux</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-card">
+                    <div class="portfolio-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <div class="portfolio-overlay">
+                            <div class="overlay-content">
+                                <h4>Bulut Çözümü</h4>
+                                <p>AWS tabanlı ölçeklenebilir sistem</p>
+                                <button class="view-project-btn">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    Projeyi İncele
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>DEF Bulut Sistemi</h3>
+                        <p>Bulut Çözümleri, DevOps</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">AWS</span>
+                            <span class="tag">Docker</span>
+                            <span class="tag">Kubernetes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-card">
+                    <div class="portfolio-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <div class="portfolio-overlay">
+                            <div class="overlay-content">
+                                <h4>Muhasebe Yazılımı</h4>
+                                <p>Logo entegrasyonlu özel çözüm</p>
+                                <button class="view-project-btn">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    Projeyi İncele
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>GHI Muhasebe Sistemi</h3>
+                        <p>Muhasebe Yazılımları, Entegrasyon</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">Logo</span>
+                            <span class="tag">C#</span>
+                            <span class="tag">SQL Server</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="portfolio-card">
+                    <div class="portfolio-image">
+                        <div class="image-placeholder">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="portfolio-overlay">
+                            <div class="overlay-content">
+                                <h4>Siber Güvenlik</h4>
+                                <p>Kurumsal güvenlik çözümleri</p>
+                                <button class="view-project-btn">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    Projeyi İncele
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>JKL Güvenlik Sistemi</h3>
+                        <p>Siber Güvenlik, Network</p>
+                        <div class="portfolio-tags">
+                            <span class="tag">Firewall</span>
+                            <span class="tag">VPN</span>
+                            <span class="tag">SIEM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Section -->
+            <div class="team-section">
+                <h3 class="team-title">Uzman Ekibimiz</h3>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="team-info">
+                            <h4>Muhammed IŞIK</h4>
+                            <span>Genel Müdür</span>
+                        </div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="team-info">
+                            <h4>Taner Ekinci</h4>
+                            <span>Satış Temsilcisi</span>
+                        </div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div class="team-info">
+                            <h4>Salih Yavuz</h4>
+                            <span>Teknik Direktör</span>
+                        </div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-avatar">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="team-info">
+                            <h4>Ömer Batın</h4>
+                            <span>Proje Yöneticisi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonials -->
+            <div class="testimonials-section">
+                <h3 class="testimonials-title">Müşteri Yorumları</h3>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p>"Zirve Çözüm ile çalışmak harika bir deneyimdi. Projemizi zamanında ve bütçe dahilinde tamamladılar."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="author-info">
+                                <h4>Ahmet Yılmaz</h4>
+                                <span>ABC Şirketi CEO</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p>"Teknik destek ekibi çok profesyonel. Her sorunumuza hızlı ve etkili çözümler buldular."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="author-info">
+                                <h4>Fatma Demir</h4>
+                                <span>XYZ Şirketi IT Müdürü</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-content">
+                            <div class="stars">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p>"Modern teknolojiler kullanarak işimizi dijitalleştirdiler. Çok memnunuz."</p>
+                        </div>
+                        <div class="testimonial-author">
+                            <div class="author-avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="author-info">
+                                <h4>Mehmet Kaya</h4>
+                                <span>DEF Şirketi Genel Müdür</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-container">
+            <!-- Main Footer Content -->
+            <div class="footer-main">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="logo/zirveyenilogo.png" alt="Zirve Çözüm Logo" class="footer-logo-img">
+                        <h3>Zirve Çözüm</h3>
+                    </div>
+                    <p class="footer-description">
+                        10+ yıllık deneyimimizle işletmenizin dijital dönüşümünde güvenilir partneriniz olmaya devam ediyoruz.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Hizmetlerimiz</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Web Geliştirme</a></li>
+                        <li><a href="#">Mobil Uygulama</a></li>
+                        <li><a href="#">Muhasebe Yazılımları</a></li>
+                        <li><a href="#">Bulut Çözümleri</a></li>
+                        <li><a href="#">Siber Güvenlik</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">Şirket</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Hakkımızda</a></li>
+                        <li><a href="#">Ekibimiz</a></li>
+                        <li><a href="#">Kariyer</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Haberler</a></li>
+                        <li><a href="#">SSS</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4 class="footer-title">İletişim</h4>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Kültür, Kültür İş Mrk. altı no:3<br>72060 Batman Merkez/Batman</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>0552 780 40 93</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>info@zirvecozum.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Pazartesi - Cuma: 09:00 - 18:00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Newsletter Section -->
+            <div class="newsletter-section">
+                <div class="newsletter-content">
+                    <h4>Güncel Kalın</h4>
+                    <p>Teknoloji haberleri ve güncellemeler için bültenimize abone olun.</p>
+                    <div class="newsletter-form">
+                        <input type="email" placeholder="E-posta adresiniz" class="newsletter-input">
+                        <button class="newsletter-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            Abone Ol
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2024 Zirve Çözüm. Tüm hakları saklıdır.</p>
+                    <div class="footer-bottom-links">
+                        <a href="#">Gizlilik Politikası</a>
+                        <a href="#">Kullanım Şartları</a>
+                        <a href="#">Çerez Politikası</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html> 

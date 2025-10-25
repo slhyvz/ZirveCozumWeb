@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donanım Ürünleri - Zirve Bilgisayar</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* Hero Section */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 20px;
+      background: transparent;
+      transition: all 0.3s ease;
+    }
+
+    .hero-container {
+      max-width: 800px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 30px;
+      line-height: 1.1;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .hero-title .highlight {
+      color: #fd7e14;
+    }
+
+    .hero-text {
+      font-size: 1.3rem;
+      color: var(--text-secondary);
+      margin-bottom: 50px;
+      line-height: 1.6;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 25px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #fd7e14;
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(253, 126, 20, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #e8690b;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(253, 126, 20, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--bg-primary);
+      color: #fd7e14;
+      padding: 15px 30px;
+      border: 2px solid #fd7e14;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #fd7e14;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Categories Section */
+    .categories-section {
+      padding: 80px 20px;
+      background: #ffffff;
+    }
+
+    [data-theme="dark"] .categories-section {
+      background: #000000;
+    }
+
+    .categories-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(253, 126, 20, 0.1);
+      color: #fd7e14;
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      border: 1px solid rgba(253, 126, 20, 0.2);
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    .section-description {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .category-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--navbar-border);
+      border-radius: 15px;
+      padding: 30px 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .category-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+    }
+
+    .category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      border-color: rgba(253, 126, 20, 0.3);
+    }
+
+    .category-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .category-icon i {
+      font-size: 28px;
+      color: white;
+    }
+
+    .category-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .category-count {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    /* Products Section */
+    .products-section {
+      padding: 80px 20px;
+      background: var(--bg-secondary);
+    }
+
+    .products-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .product-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--navbar-border);
+      border-radius: 15px;
+      padding: 20px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      border-color: rgba(253, 126, 20, 0.3);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+      color: white;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 10px;
+      font-weight: 600;
+      z-index: 2;
+    }
+
+    .product-image {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 15px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-image i {
+      font-size: 48px;
+      color: #fd7e14;
+    }
+
+    .product-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .product-specs {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+
+    .product-price {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fd7e14;
+      margin-bottom: 15px;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-buy {
+      flex: 1;
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-buy:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(253, 126, 20, 0.3);
+    }
+
+    .btn-details {
+      background: transparent;
+      color: #fd7e14;
+      padding: 10px;
+      border: 2px solid #fd7e14;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-details:hover {
+      background: #fd7e14;
+      color: white;
+    }
+
+    /* Services Section */
+    .services-section {
+      padding: 80px 20px;
+      background: #ffffff;
+    }
+
+    [data-theme="dark"] .services-section {
+      background: #000000;
+    }
+
+    .services-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .service-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--navbar-border);
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      border-color: rgba(253, 126, 20, 0.3);
+    }
+
+    .service-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .service-icon i {
+      font-size: 24px;
+      color: white;
+    }
+
+    .service-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 15px;
+    }
+
+    .service-description {
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .categories-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .categories-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .categories-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .products-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <img src="logo/zirveyenilogo.png" alt="Zirve Çözüm Logo" class="logo-img" />
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Ana Sayfa</a>
+        <div class="nav-dropdown">
+          <a href="#" class="nav-link dropdown-toggle">
+            Hizmetler
+            <i class="fas fa-chevron-down"></i>
+          </a>
+          <div class="dropdown-menu">
+            <a href="web-gelistirme.html" class="dropdown-item">
+              <i class="fas fa-code"></i>
+              <span>Web Geliştirme</span>
+            </a>
+            <a href="muhasebe-yazilimlari.html" class="dropdown-item">
+              <i class="fas fa-calculator"></i>
+              <span>Muhasebe Yazılımları</span>
+            </a>
+            <a href="mobil-uygulama.html" class="dropdown-item">
+              <i class="fas fa-mobile-alt"></i>
+              <span>Mobil Uygulama</span>
+            </a>
+            <a href="bulut-cozumleri.html" class="dropdown-item">
+              <i class="fas fa-cloud"></i>
+              <span>Bulut Çözümleri</span>
+            </a>
+            <a href="donanim-urunleri.html" class="dropdown-item">
+              <i class="fas fa-desktop"></i>
+              <span>Donanım Ürünleri</span>
+            </a>
+            <a href="siber-guvenlik.html" class="dropdown-item">
+              <i class="fas fa-shield-alt"></i>
+              <span>Siber Güvenlik</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="hizmetler.html" class="dropdown-item">
+              <i class="fas fa-th-large"></i>
+              <span>Tüm Hizmetler</span>
+            </a>
+          </div>
+        </div>
+        <a href="kariyer.html" class="nav-link">Kariyer</a>
+        <a href="portfolyo.html" class="nav-link">Portföy</a>
+        <a href="kurumsal.html" class="nav-link">Kurumsal</a>
+      </div>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+        </button>
+        <button class="contact-btn">İletişim <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-container">
+        <h1 class="hero-title">
+          <span class="highlight">Zirve Bilgisayar</span>
+          <br>Donanım Ürünleri
+        </h1>
+        
+        <p class="hero-text">
+          En yeni teknoloji ürünleri, bilgisayar parçaları ve donanım çözümleri. 
+          Kaliteli markalar, uygun fiyatlar ve güvenilir hizmet ile ihtiyacınız olan her şey burada.
+        </p>
+        
+        <div class="hero-buttons">
+          <a href="#categories" class="btn-primary">
+            <i class="fas fa-th-large"></i>
+            Kategorileri İncele
+          </a>
+          <a href="#products" class="btn-secondary">
+            <i class="fas fa-shopping-cart"></i>
+            Ürünleri Gör
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section" id="categories">
+      <div class="categories-container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-th-large"></i>
+            <span>Ürün Kategorileri</span>
+          </div>
+          <h2 class="section-title">Geniş <span class="gradient-text">Ürün Yelpazesi</span></h2>
+          <p class="section-description">
+            İhtiyacınız olan tüm teknoloji ürünleri ve donanım çözümleri tek adreste.
+          </p>
+        </div>
+
+        <div class="categories-grid">
+          <div class="category-card">
+            <div class="category-icon">
+              <i class="fas fa-laptop"></i>
+            </div>
+            <h3 class="category-title">Dizüstü Bilgisayarlar</h3>
+            <p class="category-count">50+ Ürün</p>
+          </div>
+
+          <div class="category-card">
+            <div class="category-icon">
+              <i class="fas fa-desktop"></i>
+            </div>
+            <h3 class="category-title">Masaüstü Bilgisayarlar</h3>
+            <p class="category-count">30+ Ürün</p>
+          </div>
+
+          <div class="category-card">
+            <div class="category-icon">
+              <i class="fas fa-microchip"></i>
+            </div>
+            <h3 class="category-title">İşlemciler</h3>
+            <p class="category-count">25+ Ürün</p>
+          </div>
+
+          <div class="category-card">
+            <div class="category-icon">
+              <i class="fas fa-memory"></i>
+            </div>
+            <h3 class="category-title">RAM & Bellek</h3>
+            <p class="category-count">40+ Ürün</p>
+          </div>
+
+          <div class="category-card">
+            <div class="category-icon">
+              <i class="fas fa-hdd"></i>
+            </div>
+            <h3 class="category-title">Depolama</h3>
+            <p class="category-count">35+ Ürün</p>
+          </div>
+
+          <div class="category-card">
+            <div class="category-icon">
+              <i class="fas fa-tv"></i>
+            </div>
+            <h3 class="category-title">Monitörler</h3>
+            <p class="category-count">20+ Ürün</p>
+          </div>
+
+          <div class="category-card">
+            <div class="category-icon">
+              <i class="fas fa-keyboard"></i>
+            </div>
+            <h3 class="category-title">Klavye & Mouse</h3>
+            <p class="category-count">45+ Ürün</p>
+          </div>
+
+          <div class="category-card">
+            <div class="category-icon">
+              <i class="fas fa-print"></i>
+            </div>
+            <h3 class="category-title">Yazıcılar</h3>
+            <p class="category-count">15+ Ürün</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+      <div class="products-container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-star"></i>
+            <span>Öne Çıkan Ürünler</span>
+          </div>
+          <h2 class="section-title">Popüler <span class="gradient-text">Ürünlerimiz</span></h2>
+          <p class="section-description">
+            En çok tercih edilen ve güvenilir markaların kaliteli ürünleri.
+          </p>
+        </div>
+
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="product-badge">Yeni</div>
+            <div class="product-image">
+              <i class="fas fa-laptop"></i>
+            </div>
+            <h3 class="product-title">Dell Inspiron 15 3000</h3>
+            <p class="product-specs">Intel Core i5, 8GB RAM, 256GB SSD, 15.6" Full HD</p>
+            <div class="product-price">₺12.999</div>
+            <div class="product-actions">
+              <button class="btn-buy">Satın Al</button>
+              <button class="btn-details">Detay</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-badge">İndirim</div>
+            <div class="product-image">
+              <i class="fas fa-microchip"></i>
+            </div>
+            <h3 class="product-title">Intel Core i7-12700K</h3>
+            <p class="product-specs">12 Çekirdek, 3.6GHz, 25MB Cache, LGA1700</p>
+            <div class="product-price">₺4.299</div>
+            <div class="product-actions">
+              <button class="btn-buy">Satın Al</button>
+              <button class="btn-details">Detay</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <i class="fas fa-memory"></i>
+            </div>
+            <h3 class="product-title">Kingston Fury 16GB DDR4</h3>
+            <p class="product-specs">3200MHz, CL16, Dual Channel, Black</p>
+            <div class="product-price">₺899</div>
+            <div class="product-actions">
+              <button class="btn-buy">Satın Al</button>
+              <button class="btn-details">Detay</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-badge">Popüler</div>
+            <div class="product-image">
+              <i class="fas fa-hdd"></i>
+            </div>
+            <h3 class="product-title">Samsung 970 EVO Plus 1TB</h3>
+            <p class="product-specs">NVMe M.2 SSD, 3500MB/s Okuma, 3300MB/s Yazma</p>
+            <div class="product-price">₺1.299</div>
+            <div class="product-actions">
+              <button class="btn-buy">Satın Al</button>
+              <button class="btn-details">Detay</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <i class="fas fa-tv"></i>
+            </div>
+            <h3 class="product-title">LG 24ML600 24"</h3>
+            <p class="product-specs">Full HD, IPS Panel, 75Hz, FreeSync, HDMI</p>
+            <div class="product-price">₺1.899</div>
+            <div class="product-actions">
+              <button class="btn-buy">Satın Al</button>
+              <button class="btn-details">Detay</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-badge">Yeni</div>
+            <div class="product-image">
+              <i class="fas fa-keyboard"></i>
+            </div>
+            <h3 class="product-title">Logitech G Pro X</h3>
+            <p class="product-specs">Mekanik Klavye, RGB, GX Blue Switch, USB-C</p>
+            <div class="product-price">₺2.499</div>
+            <div class="product-actions">
+              <button class="btn-buy">Satın Al</button>
+              <button class="btn-details">Detay</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-image">
+              <i class="fas fa-print"></i>
+            </div>
+            <h3 class="product-title">HP LaserJet Pro M404n</h3>
+            <p class="product-specs">Lazer Yazıcı, Siyah-Beyaz, 40 Sayfa/Dakika</p>
+            <div class="product-price">₺3.299</div>
+            <div class="product-actions">
+              <button class="btn-buy">Satın Al</button>
+              <button class="btn-details">Detay</button>
+            </div>
+          </div>
+
+          <div class="product-card">
+            <div class="product-badge">İndirim</div>
+            <div class="product-image">
+              <i class="fas fa-desktop"></i>
+            </div>
+            <h3 class="product-title">Gaming PC RTX 4060</h3>
+            <p class="product-specs">RTX 4060, i5-13400F, 16GB RAM, 1TB SSD</p>
+            <div class="product-price">₺24.999</div>
+            <div class="product-actions">
+              <button class="btn-buy">Satın Al</button>
+              <button class="btn-details">Detay</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section">
+      <div class="services-container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-tools"></i>
+            <span>Hizmetlerimiz</span>
+          </div>
+          <h2 class="section-title">Zirve Bilgisayar <span class="gradient-text">Hizmetleri</span></h2>
+          <p class="section-description">
+            Sadece ürün satışı değil, kapsamlı teknik destek ve hizmet çözümleri.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-wrench"></i>
+            </div>
+            <h3 class="service-title">Teknik Servis</h3>
+            <p class="service-description">
+              Uzman teknik ekibimiz ile bilgisayar ve donanım arıza giderme hizmetleri.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-cogs"></i>
+            </div>
+            <h3 class="service-title">Sistem Kurulumu</h3>
+            <p class="service-description">
+              Yeni bilgisayar kurulumu, işletim sistemi yükleme ve optimizasyon.
+            </p>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-truck"></i>
+            </div>
+            <h3 class="service-title">Teslimat & Montaj</h3>
+            <p class="service-description">
+              Ücretsiz teslimat ve profesyonel montaj hizmetleri.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-section">
+        <h3>Zirve Bilgisayar</h3>
+        <p>Kaliteli ürünler, uygun fiyatlar ve güvenilir hizmet ile teknoloji dünyasında yanınızdayız.</p>
+      </div>
+      <div class="footer-section">
+        <h3>İletişim</h3>
+        <p>Email: info@zirvebilgisayar.com</p>
+        <p>Tel: 0552 780 40 93</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Zirve Bilgisayar. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

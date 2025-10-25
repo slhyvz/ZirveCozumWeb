@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siber Güvenlik - Zirve Çözüm</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* Hero Section */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 20px;
+      background: transparent;
+      transition: all 0.3s ease;
+    }
+
+    .hero-container {
+      max-width: 800px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 30px;
+      line-height: 1.1;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .hero-title .highlight {
+      color: #6B46C1;
+    }
+
+    .hero-text {
+      font-size: 1.3rem;
+      color: var(--text-secondary);
+      margin-bottom: 50px;
+      line-height: 1.6;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 25px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #6B46C1;
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(107, 70, 193, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #553C9A;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(107, 70, 193, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--bg-primary);
+      color: #6B46C1;
+      padding: 15px 30px;
+      border: 2px solid #6B46C1;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #6B46C1;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Partner Section */
+    .partner-section {
+      padding: 60px 20px;
+      background: #ffffff;
+    }
+
+    [data-theme="dark"] .partner-section {
+      background: #000000;
+    }
+
+    .partner-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .partner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(107, 70, 193, 0.1);
+      color: #6B46C1;
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      border: 1px solid rgba(107, 70, 193, 0.2);
+    }
+
+    .partner-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 30px;
+    }
+
+    .partner-logo {
+      width: 200px;
+      height: auto;
+      margin: 0 auto 30px;
+      filter: grayscale(0);
+      transition: all 0.3s ease;
+    }
+
+    .partner-description {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* Services Section */
+    .services-section {
+      padding: 80px 20px;
+      background: var(--bg-secondary);
+    }
+
+    .services-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(107, 70, 193, 0.1);
+      color: #6B46C1;
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      border: 1px solid rgba(107, 70, 193, 0.2);
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    .section-description {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .service-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--navbar-border);
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(135deg, #6B46C1, #8B5CF6);
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      border-color: rgba(107, 70, 193, 0.3);
+    }
+
+    .service-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #6B46C1, #8B5CF6);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+
+    .service-icon i {
+      font-size: 28px;
+      color: white;
+    }
+
+    .service-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 15px;
+    }
+
+    .service-description {
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .service-features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      text-align: left;
+    }
+
+    .service-features li {
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .service-features li i {
+      color: #6B46C1;
+      font-size: 12px;
+    }
+
+    /* Solutions Section */
+    .solutions-section {
+      padding: 80px 20px;
+      background: #ffffff;
+    }
+
+    [data-theme="dark"] .solutions-section {
+      background: #000000;
+    }
+
+    .solutions-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .solutions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .solution-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--navbar-border);
+      border-radius: 15px;
+      padding: 40px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .solution-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(135deg, #6B46C1, #8B5CF6);
+    }
+
+    .solution-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      border-color: rgba(107, 70, 193, 0.3);
+    }
+
+    .solution-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #6B46C1, #8B5CF6);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 25px;
+    }
+
+    .solution-icon i {
+      font-size: 24px;
+      color: white;
+    }
+
+    .solution-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 15px;
+    }
+
+    .solution-description {
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .solution-benefits {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .solution-benefits li {
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    .solution-benefits li i {
+      color: #6B46C1;
+      font-size: 14px;
+    }
+
+    /* Process Section */
+    .process-section {
+      padding: 80px 20px;
+      background: var(--bg-secondary);
+    }
+
+    .process-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .process-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--navbar-border);
+      border-radius: 15px;
+      padding: 30px 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      position: relative;
+    }
+
+    .process-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      border-color: rgba(107, 70, 193, 0.3);
+    }
+
+    .process-number {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #6B46C1, #8B5CF6);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-weight: 700;
+      color: white;
+      font-size: 1.2rem;
+    }
+
+    .process-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 15px;
+    }
+
+    .process-description {
+      color: var(--text-secondary);
+      line-height: 1.6;
+      font-size: 0.9rem;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      padding: 80px 20px;
+      background: linear-gradient(135deg, #6B46C1, #8B5CF6);
+      text-align: center;
+    }
+
+    .cta-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .cta-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    .cta-description {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+
+    .cta-button {
+      background: white;
+      color: #6B46C1;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .solutions-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .cta-title {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .partner-logo {
+        width: 150px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <img src="logo/zirveyenilogo.png" alt="Zirve Çözüm Logo" class="logo-img" />
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Ana Sayfa</a>
+        <div class="nav-dropdown">
+          <a href="#" class="nav-link dropdown-toggle">
+            Hizmetler
+            <i class="fas fa-chevron-down"></i>
+          </a>
+          <div class="dropdown-menu">
+            <a href="web-gelistirme.html" class="dropdown-item">
+              <i class="fas fa-code"></i>
+              <span>Web Geliştirme</span>
+            </a>
+            <a href="muhasebe-yazilimlari.html" class="dropdown-item">
+              <i class="fas fa-calculator"></i>
+              <span>Muhasebe Yazılımları</span>
+            </a>
+            <a href="mobil-uygulama.html" class="dropdown-item">
+              <i class="fas fa-mobile-alt"></i>
+              <span>Mobil Uygulama</span>
+            </a>
+            <a href="bulut-cozumleri.html" class="dropdown-item">
+              <i class="fas fa-cloud"></i>
+              <span>Bulut Çözümleri</span>
+            </a>
+            <a href="donanim-urunleri.html" class="dropdown-item">
+              <i class="fas fa-desktop"></i>
+              <span>Donanım Ürünleri</span>
+            </a>
+            <a href="siber-guvenlik.html" class="dropdown-item">
+              <i class="fas fa-shield-alt"></i>
+              <span>Siber Güvenlik</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="hizmetler.html" class="dropdown-item">
+              <i class="fas fa-th-large"></i>
+              <span>Tüm Hizmetler</span>
+            </a>
+          </div>
+        </div>
+        <a href="kariyer.html" class="nav-link">Kariyer</a>
+        <a href="portfolyo.html" class="nav-link">Portföy</a>
+        <a href="kurumsal.html" class="nav-link">Kurumsal</a>
+      </div>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+        </button>
+        <button class="contact-btn">İletişim <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-container">
+        <h1 class="hero-title">
+          <span class="highlight">Siber Güvenlik</span>
+          <br>Çözümleri
+        </h1>
+        
+        <p class="hero-text">
+          Dijital dünyada işletmenizi koruyun. Berqnet işbirliği ile gelişmiş siber güvenlik 
+          çözümleri ile verilerinizi ve sistemlerinizi güvende tutun.
+        </p>
+        
+        <div class="hero-buttons">
+          <a href="#services" class="btn-primary">
+            <i class="fas fa-shield-alt"></i>
+            Hizmetleri İncele
+          </a>
+          <a href="#contact" class="btn-secondary">
+            <i class="fas fa-phone"></i>
+            Teklif Al
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partner Section -->
+    <section class="partner-section">
+      <div class="partner-container">
+        <div class="partner-badge">
+          <i class="fas fa-handshake"></i>
+          <span>Resmi İş Ortağı</span>
+        </div>
+        <h2 class="partner-title">Berqnet ile <span class="gradient-text">İşbirliği</span></h2>
+        <img src="logo/berqnetlogo.png" alt="Berqnet Logo" class="partner-logo" />
+        <p class="partner-description">
+          Türkiye'nin önde gelen siber güvenlik şirketi Berqnet'in resmi bayisi olarak, 
+          en gelişmiş güvenlik çözümlerini müşterilerimize sunuyoruz.
+        </p>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+      <div class="services-container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-shield-alt"></i>
+            <span>Siber Güvenlik Hizmetleri</span>
+          </div>
+          <h2 class="section-title">Kapsamlı <span class="gradient-text">Güvenlik Çözümleri</span></h2>
+          <p class="section-description">
+            İşletmenizin dijital varlıklarını korumak için ihtiyaç duyduğunuz tüm güvenlik hizmetleri.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-firewall"></i>
+            </div>
+            <h3 class="service-title">Firewall Çözümleri</h3>
+            <p class="service-description">
+              Gelişmiş firewall teknolojileri ile ağ güvenliğinizi sağlayın.
+            </p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> UTM Firewall</li>
+              <li><i class="fas fa-check"></i> Next-Gen Firewall</li>
+              <li><i class="fas fa-check"></i> VPN Çözümleri</li>
+              <li><i class="fas fa-check"></i> 7/24 İzleme</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-virus-slash"></i>
+            </div>
+            <h3 class="service-title">Antivirus & EDR</h3>
+            <p class="service-description">
+              Gelişmiş tehdit koruması ve endpoint güvenlik çözümleri.
+            </p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> Antivirus Yazılımları</li>
+              <li><i class="fas fa-check"></i> EDR Çözümleri</li>
+              <li><i class="fas fa-check"></i> Tehdit Analizi</li>
+              <li><i class="fas fa-check"></i> Otomatik Temizleme</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-lock"></i>
+            </div>
+            <h3 class="service-title">Veri Güvenliği</h3>
+            <p class="service-description">
+              Kritik verilerinizi şifreleme ve yedekleme çözümleri ile koruyun.
+            </p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> Veri Şifreleme</li>
+              <li><i class="fas fa-check"></i> Yedekleme Sistemleri</li>
+              <li><i class="fas fa-check"></i> DLP Çözümleri</li>
+              <li><i class="fas fa-check"></i> Erişim Kontrolü</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-eye"></i>
+            </div>
+            <h3 class="service-title">SIEM & Monitoring</h3>
+            <p class="service-description">
+              Güvenlik olaylarını izleme ve analiz etme çözümleri.
+            </p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> SIEM Sistemleri</li>
+              <li><i class="fas fa-check"></i> Log Analizi</li>
+              <li><i class="fas fa-check"></i> Anomali Tespiti</li>
+              <li><i class="fas fa-check"></i> Raporlama</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-user-shield"></i>
+            </div>
+            <h3 class="service-title">Kimlik Doğrulama</h3>
+            <p class="service-description">
+              Güçlü kimlik doğrulama ve erişim yönetimi çözümleri.
+            </p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> Multi-Factor Auth</li>
+              <li><i class="fas fa-check"></i> SSO Çözümleri</li>
+              <li><i class="fas fa-check"></i> Privileged Access</li>
+              <li><i class="fas fa-check"></i> Biometric Auth</li>
+            </ul>
+          </div>
+
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-bug"></i>
+            </div>
+            <h3 class="service-title">Penetrasyon Testi</h3>
+            <p class="service-description">
+              Güvenlik açıklarını tespit etmek için kapsamlı test hizmetleri.
+            </p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> Web App Testing</li>
+              <li><i class="fas fa-check"></i> Network Testing</li>
+              <li><i class="fas fa-check"></i> Sosyal Mühendislik</li>
+              <li><i class="fas fa-check"></i> Raporlama</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="solutions-section">
+      <div class="solutions-container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-cogs"></i>
+            <span>Berqnet Çözümleri</span>
+          </div>
+          <h2 class="section-title">Berqnet <span class="gradient-text">Ürün Ailesi</span></h2>
+          <p class="section-description">
+            Berqnet'in gelişmiş siber güvenlik ürünleri ile işletmenizi koruyun.
+          </p>
+        </div>
+
+        <div class="solutions-grid">
+          <div class="solution-card">
+            <div class="solution-icon">
+              <i class="fas fa-shield-virus"></i>
+            </div>
+            <h3 class="solution-title">Berqnet UTM Firewall</h3>
+            <p class="solution-description">
+              Gelişmiş tehdit koruması, web filtreleme ve VPN özellikleri ile donatılmış 
+              Unified Threat Management çözümü.
+            </p>
+            <ul class="solution-benefits">
+              <li><i class="fas fa-check"></i> Gelişmiş Tehdit Koruması</li>
+              <li><i class="fas fa-check"></i> Web Filtreleme</li>
+              <li><i class="fas fa-check"></i> VPN Tünelleme</li>
+              <li><i class="fas fa-check"></i> Load Balancing</li>
+              <li><i class="fas fa-check"></i> 7/24 Teknik Destek</li>
+            </ul>
+          </div>
+
+          <div class="solution-card">
+            <div class="solution-icon">
+              <i class="fas fa-network-wired"></i>
+            </div>
+            <h3 class="solution-title">Berqnet Next-Gen Firewall</h3>
+            <p class="solution-description">
+              Yapay zeka destekli tehdit tespiti ve gelişmiş güvenlik özellikleri ile 
+              next-generation firewall çözümü.
+            </p>
+            <ul class="solution-benefits">
+              <li><i class="fas fa-check"></i> AI Destekli Tehdit Tespiti</li>
+              <li><i class="fas fa-check"></i> Sandbox Analizi</li>
+              <li><i class="fas fa-check"></i> SSL Inspection</li>
+              <li><i class="fas fa-check"></i> Application Control</li>
+              <li><i class="fas fa-check"></i> Real-time Monitoring</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+      <div class="process-container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-route"></i>
+            <span>Çalışma Süreci</span>
+          </div>
+          <h2 class="section-title">Siber Güvenlik <span class="gradient-text">Uygulama Süreci</span></h2>
+          <p class="section-description">
+            Güvenlik çözümlerinizi adım adım uygulayarak işletmenizi koruyoruz.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-card">
+            <div class="process-number">1</div>
+            <h3 class="process-title">Güvenlik Analizi</h3>
+            <p class="process-description">
+              Mevcut güvenlik durumunuzu analiz eder, riskleri belirler ve ihtiyaçları tespit ederiz.
+            </p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-number">2</div>
+            <h3 class="process-title">Çözüm Tasarımı</h3>
+            <p class="process-description">
+              İhtiyaçlarınıza uygun güvenlik çözümlerini tasarlar ve en uygun ürünleri seçeriz.
+            </p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-number">3</div>
+            <h3 class="process-title">Uygulama</h3>
+            <p class="process-description">
+              Seçilen çözümleri profesyonel ekibimiz ile uygular ve test ederiz.
+            </p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-number">4</div>
+            <h3 class="process-title">Sürekli Destek</h3>
+            <p class="process-description">
+              Sistemlerinizi 7/24 izler, güncellemeleri yapar ve teknik destek sağlarız.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+      <div class="cta-container">
+        <h2 class="cta-title">Güvenliğinizi Sağlayalım</h2>
+        <p class="cta-description">
+          İşletmenizin siber güvenlik ihtiyaçlarını değerlendirmek ve size özel çözümler sunmak için 
+          uzman ekibimizle iletişime geçin.
+        </p>
+        <a href="#" class="cta-button">
+          <i class="fas fa-phone"></i>
+          Ücretsiz Danışmanlık Al
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-section">
+        <h3>Zirve Çözüm</h3>
+        <p>Berqnet işbirliği ile gelişmiş siber güvenlik çözümleri sunuyoruz.</p>
+      </div>
+      <div class="footer-section">
+        <h3>İletişim</h3>
+        <p>Email: info@zirvecozum.com</p>
+        <p>Tel: 0552 780 40 93</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Zirve Çözüm. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

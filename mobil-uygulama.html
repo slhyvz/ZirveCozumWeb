@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobil Uygulama Geliştirme - Zirve Çözüm</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* Hero Section */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 20px;
+      background: transparent;
+      transition: all 0.3s ease;
+    }
+
+    .hero-container {
+      max-width: 800px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 30px;
+      line-height: 1.1;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .hero-title .highlight {
+      color: #fd7e14;
+    }
+
+    .hero-text {
+      font-size: 1.3rem;
+      color: var(--text-secondary);
+      margin-bottom: 50px;
+      line-height: 1.6;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 25px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #fd7e14;
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(253, 126, 20, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #e8690b;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(253, 126, 20, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--bg-primary);
+      color: #fd7e14;
+      padding: 15px 30px;
+      border: 2px solid #fd7e14;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #fd7e14;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Services Section */
+    .services-section {
+      padding: 80px 20px;
+      background: #ffffff;
+    }
+
+    [data-theme="dark"] .services-section {
+      background: #000000;
+    }
+
+    .services-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(253, 126, 20, 0.1);
+      color: #fd7e14;
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      border: 1px solid rgba(253, 126, 20, 0.2);
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    .section-description {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    /* Phone Frame Styles */
+    .phone-frame {
+      position: relative;
+      width: 280px;
+      height: 500px;
+      background: #1a1a1a;
+      border-radius: 30px;
+      padding: 8px;
+      margin: 0 auto 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      border: 2px solid #333;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .phone-screen.ios {
+      background: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
+    }
+
+    .phone-screen.android {
+      background: linear-gradient(135deg, #3DDC84 0%, #4285F4 100%);
+    }
+
+    .phone-screen.cross-platform {
+      background: linear-gradient(135deg, #61DAFB 0%, #764ABC 100%);
+    }
+
+    .phone-screen.support {
+      background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+    }
+
+    .phone-screen.design {
+      background: linear-gradient(135deg, #E91E63 0%, #9C27B0 100%);
+    }
+
+    .phone-screen.backend {
+      background: linear-gradient(135deg, #4CAF50 0%, #2196F3 100%);
+    }
+
+    .phone-logo {
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 70px;
+      background: white;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .phone-logo img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      filter: brightness(0) invert(0); /* Logo'nun orijinal renklerini korur */
+    }
+
+    .phone-content {
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .phone-content h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .phone-content p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    /* Service Card with Phone */
+    .service-card-with-phone {
+      text-align: center;
+      background: var(--bg-primary);
+      border: 1px solid var(--navbar-border);
+      border-radius: 15px;
+      padding: 30px 20px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .service-card-with-phone:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      border-color: rgba(253, 126, 20, 0.3);
+    }
+
+    .service-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--navbar-border);
+      border-radius: 15px;
+      padding: 30px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      border-color: rgba(253, 126, 20, 0.3);
+    }
+
+    .service-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .service-icon i {
+      font-size: 24px;
+      color: white;
+    }
+
+    .service-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 15px;
+    }
+
+    .service-description {
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .service-features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .service-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .service-features i {
+      color: #fd7e14;
+      font-size: 12px;
+    }
+
+    /* Pricing Section */
+    .pricing-section {
+      padding: 80px 20px;
+      background: var(--bg-primary);
+    }
+
+    .pricing-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .pricing-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--navbar-border);
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .pricing-card.recommended {
+      border-color: rgba(253, 126, 20, 0.5);
+      box-shadow: 0 8px 25px rgba(253, 126, 20, 0.15);
+    }
+
+    .recommended-badge {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pricing-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 15px;
+    }
+
+    .pricing-price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #fd7e14;
+      margin-bottom: 20px;
+    }
+
+    .pricing-price .currency {
+      font-size: 1.5rem;
+      vertical-align: top;
+    }
+
+    .pricing-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 30px 0;
+    }
+
+    .pricing-features li {
+      padding: 8px 0;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--navbar-border);
+    }
+
+    .pricing-features li:last-child {
+      border-bottom: none;
+    }
+
+    .pricing-btn {
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .pricing-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(253, 126, 20, 0.3);
+    }
+
+    /* Process Section */
+    .process-section {
+      padding: 80px 20px;
+      background: #ffffff;
+    }
+
+    .process-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .process-card {
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .process-number {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .process-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 15px;
+    }
+
+    .process-description {
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .phone-frame {
+        width: 220px;
+        height: 400px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <img src="logo/zirveyenilogo.png" alt="Zirve Çözüm Logo" class="logo-img" />
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Ana Sayfa</a>
+        <div class="nav-dropdown">
+          <a href="#" class="nav-link dropdown-toggle">
+            Hizmetler
+            <i class="fas fa-chevron-down"></i>
+          </a>
+          <div class="dropdown-menu">
+            <a href="web-gelistirme.html" class="dropdown-item">
+              <i class="fas fa-code"></i>
+              <span>Web Geliştirme</span>
+            </a>
+            <a href="muhasebe-yazilimlari.html" class="dropdown-item">
+              <i class="fas fa-calculator"></i>
+              <span>Muhasebe Yazılımları</span>
+            </a>
+            <a href="mobil-uygulama.html" class="dropdown-item">
+              <i class="fas fa-mobile-alt"></i>
+              <span>Mobil Uygulama</span>
+            </a>
+            <a href="bulut-cozumleri.html" class="dropdown-item">
+              <i class="fas fa-cloud"></i>
+              <span>Bulut Çözümleri</span>
+            </a>
+            <a href="donanim-urunleri.html" class="dropdown-item">
+              <i class="fas fa-desktop"></i>
+              <span>Donanım Ürünleri</span>
+            </a>
+            <a href="siber-guvenlik.html" class="dropdown-item">
+              <i class="fas fa-shield-alt"></i>
+              <span>Siber Güvenlik</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="hizmetler.html" class="dropdown-item">
+              <i class="fas fa-th-large"></i>
+              <span>Tüm Hizmetler</span>
+            </a>
+          </div>
+        </div>
+        <a href="kariyer.html" class="nav-link">Kariyer</a>
+        <a href="portfolyo.html" class="nav-link">Portföy</a>
+        <a href="kurumsal.html" class="nav-link">Kurumsal</a>
+      </div>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+        </button>
+        <button class="contact-btn">İletişim <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-container">
+        <h1 class="hero-title">
+          <span class="highlight">Mobil Uygulama</span> Geliştirme
+        </h1>
+        
+        <p class="hero-text">
+          iOS ve Android platformları için native ve cross-platform mobil uygulamalar geliştiriyoruz. 
+          Modern teknolojiler ve kullanıcı deneyimi odaklı yaklaşımımızla işletmenizi mobil dünyada zirveye taşıyoruz.
+        </p>
+        
+        <div class="hero-buttons">
+          <a href="#services" class="btn-primary">
+            <i class="fas fa-rocket"></i>
+            Hizmetlerimizi İncele
+          </a>
+          <a href="#pricing" class="btn-secondary">
+            <i class="fas fa-tags"></i>
+            Fiyat Teklifi Al
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+      <div class="services-container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-mobile-alt"></i>
+            <span>Mobil Çözümler</span>
+          </div>
+          <h2 class="section-title">Kapsamlı <span class="gradient-text">Mobil Hizmetler</span></h2>
+          <p class="section-description">
+            İhtiyacınıza uygun mobil uygulama geliştirme çözümlerimiz ile işletmenizi dijital dünyada öne çıkarın.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="service-card-with-phone">
+            <div class="phone-frame">
+              <div class="phone-screen ios">
+                <div class="phone-logo">
+                  <img src="logo/zirveyenilogo.png" alt="Zirve Logo">
+                </div>
+                <div class="phone-content">
+                  <h4>iOS App</h4>
+                  <p>Swift & Objective-C</p>
+                </div>
+              </div>
+            </div>
+            <h3 class="service-title">iOS Uygulama Geliştirme</h3>
+            <p class="service-description">
+              Swift ve Objective-C ile native iOS uygulamaları geliştiriyoruz. App Store optimizasyonu ve güvenlik odaklı çözümler.
+            </p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> Swift & Objective-C</li>
+              <li><i class="fas fa-check"></i> App Store Optimizasyonu</li>
+              <li><i class="fas fa-check"></i> Güvenlik Standartları</li>
+              <li><i class="fas fa-check"></i> iOS Tasarım Kuralları</li>
+            </ul>
+          </div>
+
+          <div class="service-card-with-phone">
+            <div class="phone-frame">
+              <div class="phone-screen android">
+                <div class="phone-logo">
+                  <img src="logo/zirveyenilogo.png" alt="Zirve Logo">
+                </div>
+                <div class="phone-content">
+                  <h4>Android App</h4>
+                  <p>Kotlin & Java</p>
+                </div>
+              </div>
+            </div>
+            <h3 class="service-title">Android Uygulama Geliştirme</h3>
+            <p class="service-description">
+              Kotlin ve Java ile native Android uygulamaları. Google Play Store optimizasyonu ve performans odaklı geliştirme.
+            </p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> Kotlin & Java</li>
+              <li><i class="fas fa-check"></i> Google Play Optimizasyonu</li>
+              <li><i class="fas fa-check"></i> Material Design</li>
+              <li><i class="fas fa-check"></i> Performans Optimizasyonu</li>
+            </ul>
+          </div>
+
+          <div class="service-card-with-phone">
+            <div class="phone-frame">
+              <div class="phone-screen cross-platform">
+                <div class="phone-logo">
+                  <img src="logo/zirveyenilogo.png" alt="Zirve Logo">
+                </div>
+                <div class="phone-content">
+                  <h4>Cross-Platform</h4>
+                  <p>React Native & Flutter</p>
+                </div>
+              </div>
+            </div>
+            <h3 class="service-title">Cross-Platform Geliştirme</h3>
+            <p class="service-description">
+              React Native, Flutter ve Xamarin ile tek kod tabanından hem iOS hem Android uygulamaları geliştiriyoruz.
+            </p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> React Native</li>
+              <li><i class="fas fa-check"></i> Flutter</li>
+              <li><i class="fas fa-check"></i> Xamarin</li>
+              <li><i class="fas fa-check"></i> Tek Kod Tabanı</li>
+            </ul>
+          </div>
+
+          <div class="service-card-with-phone">
+            <div class="phone-frame">
+              <div class="phone-screen support">
+                <div class="phone-logo">
+                  <img src="logo/zirveyenilogo.png" alt="Zirve Logo">
+                </div>
+                <div class="phone-content">
+                  <h4>Bakım & Destek</h4>
+                  <p>7/24 Teknik Destek</p>
+                </div>
+              </div>
+            </div>
+            <h3 class="service-title">Uygulama Bakım & Destek</h3>
+            <p class="service-description">
+              Mevcut uygulamalarınızın güncellemeleri, hata düzeltmeleri ve sürekli teknik destek hizmetleri.
+            </p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> Güncelleme & Bakım</li>
+              <li><i class="fas fa-check"></i> Hata Düzeltme</li>
+              <li><i class="fas fa-check"></i> Teknik Destek</li>
+              <li><i class="fas fa-check"></i> Performans İyileştirme</li>
+            </ul>
+          </div>
+
+          <div class="service-card-with-phone">
+            <div class="phone-frame">
+              <div class="phone-screen design">
+                <div class="phone-logo">
+                  <img src="logo/zirveyenilogo.png" alt="Zirve Logo">
+                </div>
+                <div class="phone-content">
+                  <h4>UI/UX Tasarım</h4>
+                  <p>Modern Arayüz</p>
+                </div>
+              </div>
+            </div>
+            <h3 class="service-title">UI/UX Tasarım</h3>
+            <p class="service-description">
+              Kullanıcı deneyimi odaklı mobil uygulama tasarımı. Modern ve kullanıcı dostu arayüz tasarımları.
+            </p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> Kullanıcı Deneyimi</li>
+              <li><i class="fas fa-check"></i> Modern Tasarım</li>
+              <li><i class="fas fa-check"></i> Prototip Geliştirme</li>
+              <li><i class="fas fa-check"></i> Kullanılabilirlik Testi</li>
+            </ul>
+          </div>
+
+          <div class="service-card-with-phone">
+            <div class="phone-frame">
+              <div class="phone-screen backend">
+                <div class="phone-logo">
+                  <img src="logo/zirveyenilogo.png" alt="Zirve Logo">
+                </div>
+                <div class="phone-content">
+                  <h4>Backend API</h4>
+                  <p>Güvenli Entegrasyon</p>
+                </div>
+              </div>
+            </div>
+            <h3 class="service-title">Backend Entegrasyonu</h3>
+            <p class="service-description">
+              API entegrasyonu, veritabanı bağlantıları ve bulut servisleri ile tam entegre mobil çözümler.
+            </p>
+            <ul class="service-features">
+              <li><i class="fas fa-check"></i> API Entegrasyonu</li>
+              <li><i class="fas fa-check"></i> Veritabanı Bağlantısı</li>
+              <li><i class="fas fa-check"></i> Bulut Servisleri</li>
+              <li><i class="fas fa-check"></i> Güvenli İletişim</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="pricing">
+      <div class="pricing-container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-tags"></i>
+            <span>Fiyatlandırma</span>
+          </div>
+          <h2 class="section-title">Mobil Uygulama <span class="gradient-text">Paketleri</span></h2>
+          <p class="section-description">
+            İhtiyacınıza uygun mobil uygulama geliştirme paketlerimizden birini seçin.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <div class="pricing-title">Temel Paket</div>
+            <div class="pricing-price">
+              <span class="currency">$</span>2.500
+            </div>
+            <ul class="pricing-features">
+              <li>Tek Platform (iOS veya Android)</li>
+              <li>5-8 Ekran</li>
+              <li>Temel Özellikler</li>
+              <li>App Store Yayınlama</li>
+              <li>3 Ay Destek</li>
+              <li>2 Revizyon</li>
+            </ul>
+            <a href="#" class="pricing-btn">Teklif Al</a>
+          </div>
+
+          <div class="pricing-card recommended">
+            <div class="recommended-badge">Önerilen</div>
+            <div class="pricing-title">Standart Paket</div>
+            <div class="pricing-price">
+              <span class="currency">$</span>4.500
+            </div>
+            <ul class="pricing-features">
+              <li>Çift Platform (iOS + Android)</li>
+              <li>8-12 Ekran</li>
+              <li>Gelişmiş Özellikler</li>
+              <li>App Store Optimizasyonu</li>
+              <li>6 Ay Destek</li>
+              <li>5 Revizyon</li>
+              <li>Analytics Entegrasyonu</li>
+            </ul>
+            <a href="#" class="pricing-btn">Teklif Al</a>
+          </div>
+
+          <div class="pricing-card">
+            <div class="pricing-title">Premium Paket</div>
+            <div class="pricing-price">
+              <span class="currency">$</span>8.500
+            </div>
+            <ul class="pricing-features">
+              <li>Çift Platform (iOS + Android)</li>
+              <li>Sınırsız Ekran</li>
+              <li>Özel Özellikler</li>
+              <li>App Store Optimizasyonu</li>
+              <li>1 Yıl Destek</li>
+              <li>Sınırsız Revizyon</li>
+              <li>Backend Entegrasyonu</li>
+              <li>Push Notification</li>
+            </ul>
+            <a href="#" class="pricing-btn">Teklif Al</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section">
+      <div class="process-container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-route"></i>
+            <span>Geliştirme Süreci</span>
+          </div>
+          <h2 class="section-title">Mobil Uygulama <span class="gradient-text">Geliştirme Süreci</span></h2>
+          <p class="section-description">
+            Profesyonel mobil uygulama geliştirme sürecimiz ile projelerinizi başarıyla tamamlıyoruz.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <div class="process-card">
+            <div class="process-number">1</div>
+            <h3 class="process-title">Analiz & Planlama</h3>
+            <p class="process-description">
+              İhtiyaç analizi, hedef kitle belirleme ve proje planlaması ile başlıyoruz.
+            </p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-number">2</div>
+            <h3 class="process-title">Tasarım & Prototip</h3>
+            <p class="process-description">
+              UI/UX tasarımı ve interaktif prototipler ile kullanıcı deneyimini şekillendiriyoruz.
+            </p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-number">3</div>
+            <h3 class="process-title">Geliştirme</h3>
+            <p class="process-description">
+              Modern teknolojiler ile mobil uygulamanızı kodluyor ve test ediyoruz.
+            </p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-number">4</div>
+            <h3 class="process-title">Test & Optimizasyon</h3>
+            <p class="process-description">
+              Kapsamlı testler ve performans optimizasyonu ile uygulamanızı mükemmelleştiriyoruz.
+            </p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-number">5</div>
+            <h3 class="process-title">Yayınlama</h3>
+            <p class="process-description">
+              App Store ve Google Play'de yayınlama ve pazarlama desteği sağlıyoruz.
+            </p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-number">6</div>
+            <h3 class="process-title">Destek & Bakım</h3>
+            <p class="process-description">
+              Sürekli teknik destek, güncelleme ve bakım hizmetleri ile yanınızdayız.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-section">
+        <h3>Zirve Çözüm</h3>
+        <p>Modern teknoloji çözümleri ile işletmenizi dijital dünyada zirveye taşıyoruz.</p>
+      </div>
+      <div class="footer-section">
+        <h3>İletişim</h3>
+        <p>Email: info@zirvecozum.com</p>
+        <p>Tel: 0552 780 40 93</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Zirve Çözüm. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kurumsal - Zirve Çözüm</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* Hero Section */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 20px;
+      background: transparent;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(253, 126, 20, 0.05), rgba(255, 107, 53, 0.05));
+      z-index: -1;
+    }
+
+    .hero-container {
+      max-width: 1200px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-content {
+      text-align: left;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 30px;
+      line-height: 1.1;
+      transition: all 0.3s ease;
+    }
+
+    .hero-title .highlight {
+      color: #fd7e14;
+      position: relative;
+    }
+
+    .hero-title .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+      border-radius: 2px;
+    }
+
+    .hero-text {
+      font-size: 1.3rem;
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      line-height: 1.6;
+      transition: all 0.3s ease;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #fd7e14;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: #fd7e14;
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(253, 126, 20, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #e8690b;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(253, 126, 20, 0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #fd7e14;
+      padding: 15px 30px;
+      border: 2px solid #fd7e14;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #fd7e14;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-logo {
+      width: 300px;
+      height: auto;
+      filter: drop-shadow(0 10px 30px rgba(253, 126, 20, 0.2));
+      animation: float 6s ease-in-out infinite;
+      background: rgba(253, 126, 20, 0.1);
+      border-radius: 20px;
+      padding: 20px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(253, 126, 20, 0.2);
+    }
+
+    [data-theme="dark"] .hero-logo {
+      background: transparent;
+      border: none;
+      backdrop-filter: none;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .floating-elements {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+    }
+
+    .floating-element {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, rgba(253, 126, 20, 0.1), rgba(255, 107, 53, 0.1));
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatElement 8s ease-in-out infinite;
+    }
+
+    .floating-element:nth-child(1) {
+      top: 20%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .floating-element:nth-child(2) {
+      top: 60%;
+      right: 15%;
+      animation-delay: 2s;
+    }
+
+    .floating-element:nth-child(3) {
+      bottom: 20%;
+      left: 20%;
+      animation-delay: 4s;
+    }
+
+    @keyframes floatElement {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(5deg); }
+    }
+
+    .floating-element i {
+      font-size: 24px;
+      color: #fd7e14;
+    }
+
+    /* About Section */
+    .about-section {
+      padding: 100px 20px;
+      background: #ffffff;
+    }
+
+    [data-theme="dark"] .about-section {
+      background: #000000;
+    }
+
+    .about-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(253, 126, 20, 0.1);
+      color: #fd7e14;
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      border: 1px solid rgba(253, 126, 20, 0.2);
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    .section-description {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-content {
+      padding-right: 40px;
+    }
+
+    .about-text {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .about-features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .about-features li {
+      color: var(--text-secondary);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      font-size: 1rem;
+    }
+
+    .about-features li i {
+      color: #fd7e14;
+      font-size: 18px;
+      width: 24px;
+      text-align: center;
+    }
+
+    .about-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .about-logo {
+      width: 250px;
+      height: auto;
+      filter: drop-shadow(0 8px 25px rgba(253, 126, 20, 0.15));
+      background: rgba(253, 126, 20, 0.1);
+      border-radius: 15px;
+      padding: 15px;
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(253, 126, 20, 0.2);
+    }
+
+    [data-theme="dark"] .about-logo {
+      background: transparent;
+      border: none;
+      backdrop-filter: none;
+    }
+
+    /* Values Section */
+    .values-section {
+      padding: 100px 20px;
+      background: var(--bg-secondary);
+    }
+
+    .values-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-top: 60px;
+    }
+
+    .value-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--navbar-border);
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .value-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+    }
+
+    .value-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      border-color: rgba(253, 126, 20, 0.3);
+    }
+
+    .value-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      transition: all 0.3s ease;
+    }
+
+    .value-card:hover .value-icon {
+      transform: scale(1.1) rotate(5deg);
+    }
+
+    .value-icon i {
+      font-size: 32px;
+      color: white;
+    }
+
+    .value-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 15px;
+    }
+
+    .value-description {
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Team Section */
+    .team-section {
+      padding: 100px 20px;
+      background: #ffffff;
+    }
+
+    [data-theme="dark"] .team-section {
+      background: #000000;
+    }
+
+    .team-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      margin-top: 60px;
+    }
+
+    .team-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--navbar-border);
+      border-radius: 20px;
+      padding: 30px 20px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .team-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+    }
+
+    .team-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+      border-color: rgba(253, 126, 20, 0.3);
+    }
+
+    .team-avatar {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 2rem;
+      font-weight: 600;
+      color: white;
+    }
+
+    .team-name {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .team-position {
+      color: #fd7e14;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 15px;
+    }
+
+    .team-description {
+      color: var(--text-secondary);
+      line-height: 1.6;
+      font-size: 0.9rem;
+    }
+
+    /* Timeline Section */
+    .timeline-section {
+      padding: 100px 20px;
+      background: var(--bg-secondary);
+    }
+
+    .timeline-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .timeline {
+      position: relative;
+      margin-top: 60px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+      transform: translateX(-50%);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 60px;
+      display: flex;
+      align-items: center;
+    }
+
+    .timeline-item:nth-child(odd) {
+      flex-direction: row;
+    }
+
+    .timeline-item:nth-child(even) {
+      flex-direction: row-reverse;
+    }
+
+    .timeline-content {
+      background: var(--bg-primary);
+      border: 1px solid var(--navbar-border);
+      border-radius: 15px;
+      padding: 30px;
+      width: 45%;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      position: relative;
+      transition: all 0.3s ease;
+    }
+
+    .timeline-content:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      border-color: rgba(253, 126, 20, 0.3);
+    }
+
+    .timeline-content::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 0;
+      height: 0;
+      border: 10px solid transparent;
+      transform: translateY(-50%);
+    }
+
+    .timeline-item:nth-child(odd) .timeline-content::before {
+      right: -20px;
+      border-left-color: var(--bg-primary);
+    }
+
+    .timeline-item:nth-child(even) .timeline-content::before {
+      left: -20px;
+      border-right-color: var(--bg-primary);
+    }
+
+    .timeline-year {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      z-index: 2;
+    }
+
+    .timeline-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .timeline-description {
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      padding: 100px 20px;
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+      text-align: center;
+    }
+
+    .cta-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .cta-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    .cta-description {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 40px;
+      line-height: 1.6;
+    }
+
+    .cta-button {
+      background: white;
+      color: #fd7e14;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .hero-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+      }
+
+      .hero-content {
+        text-align: center;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .about-content {
+        padding-right: 0;
+      }
+
+      .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .timeline::before {
+        left: 30px;
+      }
+
+      .timeline-item {
+        flex-direction: row !important;
+      }
+
+      .timeline-content {
+        width: calc(100% - 80px);
+        margin-left: 80px;
+      }
+
+      .timeline-content::before {
+        left: -20px !important;
+        border-right-color: var(--bg-primary) !important;
+        border-left-color: transparent !important;
+      }
+
+      .timeline-year {
+        left: 30px;
+        transform: translateY(-50%);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-stats {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .values-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+
+      .cta-title {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-logo {
+        width: 200px;
+      }
+
+      .about-logo {
+        width: 180px;
+      }
+
+      .floating-element {
+        width: 40px;
+        height: 40px;
+      }
+
+      .floating-element i {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <img src="logo/zirveyenilogo.png" alt="Zirve Çözüm Logo" class="logo-img" />
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Ana Sayfa</a>
+        <div class="nav-dropdown">
+          <a href="#" class="nav-link dropdown-toggle">
+            Hizmetler
+            <i class="fas fa-chevron-down"></i>
+          </a>
+          <div class="dropdown-menu">
+            <a href="web-gelistirme.html" class="dropdown-item">
+              <i class="fas fa-code"></i>
+              <span>Web Geliştirme</span>
+            </a>
+            <a href="muhasebe-yazilimlari.html" class="dropdown-item">
+              <i class="fas fa-calculator"></i>
+              <span>Muhasebe Yazılımları</span>
+            </a>
+            <a href="mobil-uygulama.html" class="dropdown-item">
+              <i class="fas fa-mobile-alt"></i>
+              <span>Mobil Uygulama</span>
+            </a>
+            <a href="bulut-cozumleri.html" class="dropdown-item">
+              <i class="fas fa-cloud"></i>
+              <span>Bulut Çözümleri</span>
+            </a>
+            <a href="donanim-urunleri.html" class="dropdown-item">
+              <i class="fas fa-desktop"></i>
+              <span>Donanım Ürünleri</span>
+            </a>
+            <a href="siber-guvenlik.html" class="dropdown-item">
+              <i class="fas fa-shield-alt"></i>
+              <span>Siber Güvenlik</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="hizmetler.html" class="dropdown-item">
+              <i class="fas fa-th-large"></i>
+              <span>Tüm Hizmetler</span>
+            </a>
+          </div>
+        </div>
+        <a href="kariyer.html" class="nav-link">Kariyer</a>
+        <a href="portfolyo.html" class="nav-link">Portföy</a>
+        <a href="kurumsal.html" class="nav-link">Kurumsal</a>
+      </div>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+        </button>
+        <button class="contact-btn">İletişim <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-container">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <i class="fas fa-code"></i>
+            <span>Web Geliştirme</span>
+          </div>
+          
+          <h1 class="hero-title">
+            Modern ve <span class="gradient-text">Profesyonel</span>
+            <br>Web Siteleri
+          </h1>
+          
+          <p class="hero-description">
+            İşletmenizin dijital varlığını güçlendiren modern web siteleri geliştiriyoruz. 
+            Responsive tasarım, SEO optimizasyonu ve kullanıcı deneyimi odaklı çözümlerle 
+            online başarınızı artırıyoruz.
+          </p>
+          
+          <div class="hero-buttons">
+            <button class="btn-primary">
+              <i class="fas fa-rocket"></i>
+              Proje Başlat
+            </button>
+            <button class="btn-secondary">
+              <i class="fas fa-play"></i>
+              Portföyümüzü İncele
+            </button>
+          </div>
+          
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-number">200+</div>
+              <div class="stat-label">Tamamlanan Proje</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">98%</div>
+              <div class="stat-label">Müşteri Memnuniyeti</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">24/7</div>
+              <div class="stat-label">Teknik Destek</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="hero-visual">
+          <div class="hero-image">
+            <div class="floating-card card-1">
+              <i class="fas fa-code"></i>
+              <span>Responsive Tasarım</span>
+            </div>
+            <div class="floating-card card-2">
+              <i class="fas fa-search"></i>
+              <span>SEO Optimizasyonu</span>
+            </div>
+            <div class="floating-card card-3">
+              <i class="fas fa-mobile-alt"></i>
+              <span>Mobil Uyumlu</span>
+            </div>
+            <div class="floating-card card-4">
+              <i class="fas fa-tachometer-alt"></i>
+              <span>Hızlı Yükleme</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+      <div class="about-container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-info-circle"></i>
+            <span>Hakkımızda</span>
+          </div>
+          <h2 class="section-title">Biz Kimiz?</h2>
+          <p class="section-description">
+            Zirve Çözüm olarak teknoloji dünyasında güvenilir ve yenilikçi çözümler sunuyoruz.
+          </p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-content">
+            <p class="about-text">
+              Zirve Çözüm, 2014 yılında teknoloji tutkunları tarafından kurulmuş, 
+              müşterilerinin dijital dönüşümüne öncülük eden bir yazılım şirketidir. 
+              Deneyimli ekibimiz ve güçlü iş ortaklıklarımız ile Türkiye'nin önde gelen 
+              teknoloji çözüm sağlayıcılarından biri haline geldik.
+            </p>
+            
+            <p class="about-text">
+              Web geliştirme, mobil uygulama, muhasebe yazılımları, bulut çözümleri, 
+              donanım ürünleri ve siber güvenlik alanlarında kapsamlı hizmetler sunarak 
+              müşterilerimizin iş süreçlerini optimize ediyor ve rekabette öne geçmelerini sağlıyoruz.
+            </p>
+
+            <ul class="about-features">
+              <li><i class="fas fa-check"></i> 10+ yıllık sektör deneyimi</li>
+              <li><i class="fas fa-check"></i> Uzman teknik ekip</li>
+              <li><i class="fas fa-check"></i> Güçlü iş ortaklıkları</li>
+              <li><i class="fas fa-check"></i> 7/24 teknik destek</li>
+              <li><i class="fas fa-check"></i> Kaliteli ve güvenilir hizmet</li>
+            </ul>
+          </div>
+
+          <div class="about-visual">
+            <img src="logo/zirveyenilogo.png" alt="Zirve Çözüm Logo" class="about-logo" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values-section">
+      <div class="values-container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-star"></i>
+            <span>Değerlerimiz</span>
+          </div>
+          <h2 class="section-title">Kurumsal <span class="gradient-text">Değerlerimiz</span></h2>
+          <p class="section-description">
+            Çalışma prensiplerimizi ve değerlerimizi oluşturan temel unsurlar.
+          </p>
+        </div>
+
+        <div class="values-grid">
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fas fa-lightbulb"></i>
+            </div>
+            <h3 class="value-title">Yenilikçilik</h3>
+            <p class="value-description">
+              En güncel teknolojileri takip ederek müşterilerimize 
+              yenilikçi çözümler sunuyoruz.
+            </p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fas fa-handshake"></i>
+            </div>
+            <h3 class="value-title">Güvenilirlik</h3>
+            <p class="value-description">
+              Müşterilerimizle uzun vadeli güven ilişkisi kurarak 
+              kalıcı çözümler geliştiriyoruz.
+            </p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fas fa-award"></i>
+            </div>
+            <h3 class="value-title">Kalite</h3>
+            <p class="value-description">
+              Her projede en yüksek kalite standartlarını 
+              uygulayarak mükemmellik hedefliyoruz.
+            </p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <h3 class="value-title">Takım Ruhu</h3>
+            <p class="value-description">
+              Güçlü ekip çalışması ile karmaşık projeleri 
+              başarıyla tamamlıyoruz.
+            </p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <h3 class="value-title">Zamanında Teslimat</h3>
+            <p class="value-description">
+              Projelerimizi belirlenen sürelerde tamamlayarak 
+              müşteri memnuniyetini sağlıyoruz.
+            </p>
+          </div>
+
+          <div class="value-card">
+            <div class="value-icon">
+              <i class="fas fa-heart"></i>
+            </div>
+            <h3 class="value-title">Müşteri Odaklılık</h3>
+            <p class="value-description">
+              Müşterilerimizin ihtiyaçlarını anlayarak 
+              özel çözümler geliştiriyoruz.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+      <div class="team-container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-users"></i>
+            <span>Ekibimiz</span>
+          </div>
+          <h2 class="section-title">Uzman <span class="gradient-text">Ekibimiz</span></h2>
+          <p class="section-description">
+            Deneyimli ve uzman ekibimiz ile müşterilerimize en kaliteli hizmeti sunuyoruz.
+          </p>
+        </div>
+
+        <div class="team-grid">
+          <div class="team-card">
+            <div class="team-avatar">M</div>
+            <h3 class="team-name">Muhammed IŞIK</h3>
+            <p class="team-position">Genel Müdür</p>
+            <p class="team-description">
+              15+ yıllık sektör deneyimi ile şirketimizin 
+              vizyonunu ve stratejisini yönetiyor.
+            </p>
+          </div>
+
+          <div class="team-card">
+            <div class="team-avatar">T</div>
+            <h3 class="team-name">Taner Ekinci</h3>
+            <p class="team-position">Satış Temsilcisi</p>
+            <p class="team-description">
+              Müşteri ilişkileri ve satış süreçlerini 
+              yöneten uzman yönetici.
+            </p>
+          </div>
+
+          <div class="team-card">
+            <div class="team-avatar">S</div>
+            <h3 class="team-name">Salih Yavuz</h3>
+            <p class="team-position">Teknik Direktör</p>
+            <p class="team-description">
+              Yazılım geliştirme süreçlerini yöneten 
+              deneyimli teknik lider.
+            </p>
+          </div>
+
+          <div class="team-card">
+            <div class="team-avatar">Ö</div>
+            <h3 class="team-name">Ömer Batın</h3>
+            <p class="team-position">Proje Yöneticisi</p>
+            <p class="team-description">
+              Proje süreçlerini planlayan ve yöneten 
+              deneyimli proje lideri.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section">
+      <div class="timeline-container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-history"></i>
+            <span>Tarihçemiz</span>
+          </div>
+          <h2 class="section-title">Yolculuğumuz</h2>
+          <p class="section-description">
+            2014'ten bugüne kadar geçirdiğimiz önemli dönüm noktaları.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h3 class="timeline-title">Şirket Kuruluşu</h3>
+              <p class="timeline-description">
+                Zirve Çözüm, teknoloji tutkunları tarafından 
+                İstanbul'da kuruldu.
+              </p>
+            </div>
+            <div class="timeline-year">2014</div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h3 class="timeline-title">İlk Büyük Proje</h3>
+              <p class="timeline-description">
+                50+ kullanıcılı kurumsal web sitesi projesi 
+                başarıyla tamamlandı.
+              </p>
+            </div>
+            <div class="timeline-year">2016</div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h3 class="timeline-title">Logo İşbirliği</h3>
+              <p class="timeline-description">
+                Logo Yazılım ile resmi iş ortağı anlaşması 
+                imzalandı.
+              </p>
+            </div>
+            <div class="timeline-year">2018</div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h3 class="timeline-title">Mobil Uygulama Dönemi</h3>
+              <p class="timeline-description">
+                İlk mobil uygulama projeleri geliştirildi ve 
+                App Store'da yayınlandı.
+              </p>
+            </div>
+            <div class="timeline-year">2020</div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h3 class="timeline-title">Berqnet İşbirliği</h3>
+              <p class="timeline-description">
+                Siber güvenlik alanında Berqnet ile 
+                iş ortağı anlaşması imzalandı.
+              </p>
+            </div>
+            <div class="timeline-year">2022</div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-content">
+              <h3 class="timeline-title">500+ Proje Başarısı</h3>
+              <p class="timeline-description">
+                500+ proje tamamlandı ve 200+ mutlu müşteri 
+                portföyüne ulaşıldı.
+              </p>
+            </div>
+            <div class="timeline-year">2024</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+      <div class="cta-container">
+        <h2 class="cta-title">Bizimle Çalışmaya Hazır mısınız?</h2>
+        <p class="cta-description">
+          Zirve Çözüm'ün deneyimli ekibi ile projelerinizi hayata geçirin. 
+          Ücretsiz danışmanlık için hemen iletişime geçin.
+        </p>
+        <a href="#" class="cta-button">
+          <i class="fas fa-phone"></i>
+          Hemen İletişime Geçin
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-section">
+        <h3>Zirve Çözüm</h3>
+        <p>2014'ten bu yana teknoloji dünyasında güvenilir çözüm ortağınız.</p>
+      </div>
+      <div class="footer-section">
+        <h3>İletişim</h3>
+        <p>Email: info@zirvecozum.com</p>
+        <p>Tel: 0552 780 40 93</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Zirve Çözüm. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bulut Çözümleri - Zirve Çözüm</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* Hero Section */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 20px;
+      background: transparent;
+      transition: all 0.3s ease;
+    }
+
+    .hero-container {
+      max-width: 800px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 30px;
+      line-height: 1.1;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .hero-title .highlight {
+      color: #fd7e14;
+    }
+
+    .hero-text {
+      font-size: 1.3rem;
+      color: var(--text-secondary);
+      margin-bottom: 50px;
+      line-height: 1.6;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 25px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #fd7e14;
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(253, 126, 20, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #e8690b;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(253, 126, 20, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--bg-primary);
+      color: #fd7e14;
+      padding: 15px 30px;
+      border: 2px solid #fd7e14;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #fd7e14;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Services Section */
+    .services-section {
+      padding: 80px 20px;
+      background: #ffffff;
+    }
+
+    [data-theme="dark"] .services-section {
+      background: #000000;
+    }
+
+    .services-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(253, 126, 20, 0.1);
+      color: #fd7e14;
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      border: 1px solid rgba(253, 126, 20, 0.2);
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    .section-description {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    /* Cloud Service Cards */
+    .cloud-service-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--navbar-border);
+      border-radius: 15px;
+      padding: 30px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cloud-service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+    }
+
+    .cloud-service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      border-color: rgba(253, 126, 20, 0.3);
+    }
+
+    .cloud-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      position: relative;
+    }
+
+    .cloud-icon i {
+      font-size: 32px;
+      color: white;
+    }
+
+    .cloud-service-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 15px;
+    }
+
+    .cloud-service-description {
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .cloud-features {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .cloud-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .cloud-features i {
+      color: #fd7e14;
+      font-size: 12px;
+    }
+
+    /* Pricing Section */
+    .pricing-section {
+      padding: 80px 20px;
+      background: var(--bg-secondary);
+    }
+
+    .pricing-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .pricing-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--navbar-border);
+      border-radius: 15px;
+      padding: 30px;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .pricing-card.recommended {
+      border-color: rgba(253, 126, 20, 0.5);
+      box-shadow: 0 8px 25px rgba(253, 126, 20, 0.15);
+    }
+
+    .recommended-badge {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+      color: white;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pricing-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 15px;
+    }
+
+    .pricing-price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: #fd7e14;
+      margin-bottom: 20px;
+    }
+
+    .pricing-price .currency {
+      font-size: 1.5rem;
+      vertical-align: top;
+    }
+
+    .pricing-features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 30px 0;
+    }
+
+    .pricing-features li {
+      padding: 8px 0;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--navbar-border);
+    }
+
+    .pricing-features li:last-child {
+      border-bottom: none;
+    }
+
+    .pricing-btn {
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .pricing-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(253, 126, 20, 0.3);
+    }
+
+    /* Benefits Section */
+    .benefits-section {
+      padding: 80px 20px;
+      background: #ffffff;
+    }
+
+    [data-theme="dark"] .benefits-section {
+      background: #000000;
+    }
+
+    .benefits-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .benefit-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--navbar-border);
+      border-radius: 15px;
+      padding: 30px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      border-color: rgba(253, 126, 20, 0.3);
+    }
+
+    .benefit-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .benefit-icon i {
+      font-size: 24px;
+      color: white;
+    }
+
+    .benefit-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 15px;
+    }
+
+    .benefit-description {
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .benefits-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <img src="logo/zirveyenilogo.png" alt="Zirve Çözüm Logo" class="logo-img" />
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Ana Sayfa</a>
+        <div class="nav-dropdown">
+          <a href="#" class="nav-link dropdown-toggle">
+            Hizmetler
+            <i class="fas fa-chevron-down"></i>
+          </a>
+          <div class="dropdown-menu">
+            <a href="web-gelistirme.html" class="dropdown-item">
+              <i class="fas fa-code"></i>
+              <span>Web Geliştirme</span>
+            </a>
+            <a href="muhasebe-yazilimlari.html" class="dropdown-item">
+              <i class="fas fa-calculator"></i>
+              <span>Muhasebe Yazılımları</span>
+            </a>
+            <a href="mobil-uygulama.html" class="dropdown-item">
+              <i class="fas fa-mobile-alt"></i>
+              <span>Mobil Uygulama</span>
+            </a>
+            <a href="bulut-cozumleri.html" class="dropdown-item">
+              <i class="fas fa-cloud"></i>
+              <span>Bulut Çözümleri</span>
+            </a>
+            <a href="donanim-urunleri.html" class="dropdown-item">
+              <i class="fas fa-desktop"></i>
+              <span>Donanım Ürünleri</span>
+            </a>
+            <a href="siber-guvenlik.html" class="dropdown-item">
+              <i class="fas fa-shield-alt"></i>
+              <span>Siber Güvenlik</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="hizmetler.html" class="dropdown-item">
+              <i class="fas fa-th-large"></i>
+              <span>Tüm Hizmetler</span>
+            </a>
+          </div>
+        </div>
+        <a href="kariyer.html" class="nav-link">Kariyer</a>
+        <a href="portfolyo.html" class="nav-link">Portföy</a>
+        <a href="kurumsal.html" class="nav-link">Kurumsal</a>
+      </div>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+        </button>
+        <button class="contact-btn">İletişim <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-container">
+        <h1 class="hero-title">
+          <span class="highlight">Bulut Çözümleri</span> ile
+          <br>Geleceğe Hazır Olun
+        </h1>
+        
+        <p class="hero-text">
+          AWS, Azure ve Google Cloud platformlarında güvenli, ölçeklenebilir ve yüksek performanslı 
+          bulut çözümleri geliştiriyoruz. İşletmenizi dijital dünyada zirveye taşıyacak altyapı hizmetleri.
+        </p>
+        
+        <div class="hero-buttons">
+          <a href="#services" class="btn-primary">
+            <i class="fas fa-cloud"></i>
+            Hizmetlerimizi İncele
+          </a>
+          <a href="#pricing" class="btn-secondary">
+            <i class="fas fa-tags"></i>
+            Fiyat Teklifi Al
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+      <div class="services-container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-cloud"></i>
+            <span>Bulut Hizmetleri</span>
+          </div>
+          <h2 class="section-title">Kapsamlı <span class="gradient-text">Bulut Çözümleri</span></h2>
+          <p class="section-description">
+            İhtiyacınıza uygun bulut altyapı çözümlerimiz ile işletmenizi dijital dünyada öne çıkarın.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <div class="cloud-service-card">
+            <div class="cloud-icon">
+              <i class="fab fa-aws"></i>
+            </div>
+            <h3 class="cloud-service-title">AWS Çözümleri</h3>
+            <p class="cloud-service-description">
+              Amazon Web Services ile güvenli, ölçeklenebilir ve yüksek performanslı bulut altyapı çözümleri.
+            </p>
+            <ul class="cloud-features">
+              <li><i class="fas fa-check"></i> EC2 & Lambda</li>
+              <li><i class="fas fa-check"></i> S3 & RDS</li>
+              <li><i class="fas fa-check"></i> CloudFront CDN</li>
+              <li><i class="fas fa-check"></i> Auto Scaling</li>
+            </ul>
+          </div>
+
+          <div class="cloud-service-card">
+            <div class="cloud-icon">
+              <i class="fab fa-microsoft"></i>
+            </div>
+            <h3 class="cloud-service-title">Azure Çözümleri</h3>
+            <p class="cloud-service-description">
+              Microsoft Azure ile kurumsal düzeyde güvenli ve entegre bulut çözümleri ve hizmetleri.
+            </p>
+            <ul class="cloud-features">
+              <li><i class="fas fa-check"></i> Virtual Machines</li>
+              <li><i class="fas fa-check"></i> App Services</li>
+              <li><i class="fas fa-check"></i> SQL Database</li>
+              <li><i class="fas fa-check"></i> Active Directory</li>
+            </ul>
+          </div>
+
+          <div class="cloud-service-card">
+            <div class="cloud-icon">
+              <i class="fab fa-google"></i>
+            </div>
+            <h3 class="cloud-service-title">Google Cloud</h3>
+            <p class="cloud-service-description">
+              Google Cloud Platform ile yenilikçi ve güçlü bulut altyapı çözümleri ve AI hizmetleri.
+            </p>
+            <ul class="cloud-features">
+              <li><i class="fas fa-check"></i> Compute Engine</li>
+              <li><i class="fas fa-check"></i> Cloud Storage</li>
+              <li><i class="fas fa-check"></i> BigQuery</li>
+              <li><i class="fas fa-check"></i> AI & ML Services</li>
+            </ul>
+          </div>
+
+          <div class="cloud-service-card">
+            <div class="cloud-icon">
+              <i class="fas fa-server"></i>
+            </div>
+            <h3 class="cloud-service-title">Sunucu Yönetimi</h3>
+            <p class="cloud-service-description">
+              Bulut sunucularının kurulumu, yapılandırması ve sürekli yönetimi hizmetleri.
+            </p>
+            <ul class="cloud-features">
+              <li><i class="fas fa-check"></i> Sunucu Kurulumu</li>
+              <li><i class="fas fa-check"></i> Güvenlik Yapılandırması</li>
+              <li><i class="fas fa-check"></i> Performans Optimizasyonu</li>
+              <li><i class="fas fa-check"></i> 7/24 İzleme</li>
+            </ul>
+          </div>
+
+          <div class="cloud-service-card">
+            <div class="cloud-icon">
+              <i class="fas fa-database"></i>
+            </div>
+            <h3 class="cloud-service-title">Veritabanı Hizmetleri</h3>
+            <p class="cloud-service-description">
+              Bulut tabanlı veritabanı çözümleri, yedekleme ve veri güvenliği hizmetleri.
+            </p>
+            <ul class="cloud-features">
+              <li><i class="fas fa-check"></i> Veritabanı Kurulumu</li>
+              <li><i class="fas fa-check"></i> Otomatik Yedekleme</li>
+              <li><i class="fas fa-check"></i> Veri Güvenliği</li>
+              <li><i class="fas fa-check"></i> Performans Tuning</li>
+            </ul>
+          </div>
+
+          <div class="cloud-service-card">
+            <div class="cloud-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3 class="cloud-service-title">Güvenlik & Uyumluluk</h3>
+            <p class="cloud-service-description">
+              Bulut güvenliği, uyumluluk ve veri koruma çözümleri ile işletmenizi koruyun.
+            </p>
+            <ul class="cloud-features">
+              <li><i class="fas fa-check"></i> Güvenlik Duvarı</li>
+              <li><i class="fas fa-check"></i> Şifreleme</li>
+              <li><i class="fas fa-check"></i> KVKK Uyumluluğu</li>
+              <li><i class="fas fa-check"></i> Güvenlik Denetimi</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing-section" id="pricing">
+      <div class="pricing-container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-tags"></i>
+            <span>Fiyatlandırma</span>
+          </div>
+          <h2 class="section-title">Bulut Çözümleri <span class="gradient-text">Paketleri</span></h2>
+          <p class="section-description">
+            İhtiyacınıza uygun bulut çözümleri paketlerimizden birini seçin.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <div class="pricing-title">Başlangıç Paketi</div>
+            <div class="pricing-price">
+              <span class="currency">$</span>500
+            </div>
+            <ul class="pricing-features">
+              <li>Tek Bulut Platformu</li>
+              <li>2 Sunucu</li>
+              <li>100GB Depolama</li>
+              <li>Temel Güvenlik</li>
+              <li>E-posta Desteği</li>
+              <li>Aylık Raporlama</li>
+            </ul>
+            <a href="#" class="pricing-btn">Teklif Al</a>
+          </div>
+
+          <div class="pricing-card recommended">
+            <div class="recommended-badge">Önerilen</div>
+            <div class="pricing-title">Kurumsal Paket</div>
+            <div class="pricing-price">
+              <span class="currency">$</span>1.500
+            </div>
+            <ul class="pricing-features">
+              <li>Çoklu Bulut Platformu</li>
+              <li>5 Sunucu</li>
+              <li>500GB Depolama</li>
+              <li>Gelişmiş Güvenlik</li>
+              <li>7/24 Teknik Destek</li>
+              <li>Haftalık Raporlama</li>
+              <li>Yedekleme Hizmeti</li>
+            </ul>
+            <a href="#" class="pricing-btn">Teklif Al</a>
+          </div>
+
+          <div class="pricing-card">
+            <div class="pricing-title">Enterprise Paket</div>
+            <div class="pricing-price">
+              <span class="currency">$</span>3.500
+            </div>
+            <ul class="pricing-features">
+              <li>Çoklu Bulut Platformu</li>
+              <li>Sınırsız Sunucu</li>
+              <li>2TB Depolama</li>
+              <li>Maksimum Güvenlik</li>
+              <li>7/24 Öncelikli Destek</li>
+              <li>Günlük Raporlama</li>
+              <li>Otomatik Yedekleme</li>
+              <li>Özel Güvenlik Çözümleri</li>
+            </ul>
+            <a href="#" class="pricing-btn">Teklif Al</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+      <div class="benefits-container">
+        <div class="section-header">
+          <div class="section-badge">
+            <i class="fas fa-star"></i>
+            <span>Avantajlar</span>
+          </div>
+          <h2 class="section-title">Bulut Çözümlerinin <span class="gradient-text">Avantajları</span></h2>
+          <p class="section-description">
+            Bulut çözümlerimiz ile işletmenize sağladığımız avantajları keşfedin.
+          </p>
+        </div>
+
+        <div class="benefits-grid">
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-rocket"></i>
+            </div>
+            <h3 class="benefit-title">Hızlı Ölçeklenebilirlik</h3>
+            <p class="benefit-description">
+              İhtiyacınıza göre anında kaynak artırma veya azaltma imkanı. 
+              Trafik artışlarında otomatik ölçeklendirme.
+            </p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-dollar-sign"></i>
+            </div>
+            <h3 class="benefit-title">Maliyet Optimizasyonu</h3>
+            <p class="benefit-description">
+              Sadece kullandığınız kadar ödeyin. Donanım yatırımı yapmadan 
+              bulut hizmetlerinden faydalanın.
+            </p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3 class="benefit-title">Güvenlik & Uyumluluk</h3>
+            <p class="benefit-description">
+              En yüksek güvenlik standartları ve KVKK uyumluluğu. 
+              Verileriniz güvende ve korunuyor.
+            </p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-clock"></i>
+            </div>
+            <h3 class="benefit-title">Yüksek Erişilebilirlik</h3>
+            <p class="benefit-description">
+              %99.9 uptime garantisi. Kesintisiz hizmet ve 
+              sürekli erişilebilirlik sağlıyoruz.
+            </p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-cogs"></i>
+            </div>
+            <h3 class="benefit-title">Otomatik Yönetim</h3>
+            <p class="benefit-description">
+              Otomatik yedekleme, güncelleme ve izleme. 
+              Teknik detaylarla uğraşmadan işinize odaklanın.
+            </p>
+          </div>
+
+          <div class="benefit-card">
+            <div class="benefit-icon">
+              <i class="fas fa-globe"></i>
+            </div>
+            <h3 class="benefit-title">Global Erişim</h3>
+            <p class="benefit-description">
+              Dünya çapında veri merkezleri ile hızlı erişim. 
+              Müşterilerinize her yerden hızlı hizmet sunun.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-section">
+        <h3>Zirve Çözüm</h3>
+        <p>Modern teknoloji çözümleri ile işletmenizi dijital dünyada zirveye taşıyoruz.</p>
+      </div>
+      <div class="footer-section">
+        <h3>İletişim</h3>
+        <p>Email: info@zirvecozum.com</p>
+        <p>Tel: 0552 780 40 93</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Zirve Çözüm. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Geliştirme - Zirve Çözüm</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* Pricing Section Styles */
+    .pricing-section {
+      padding: 100px 20px;
+      background: var(--bg-secondary);
+    }
+
+    .pricing-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(253, 126, 20, 0.1);
+      color: #fd7e14;
+      padding: 8px 16px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      border: 1px solid rgba(253, 126, 20, 0.2);
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+    }
+
+    .section-description {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      margin-top: 60px;
+    }
+
+    .pricing-card {
+      background: var(--bg-primary);
+      border: 1px solid var(--navbar-border);
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pricing-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(135deg, #fd7e14, #ff6b35);
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+      border-color: rgba(253, 126, 20, 0.3);
+    }
+
+    .pricing-card.recommended {
+      border-color: #fd7e14;
+      transform: scale(1.05);
+    }
+
+    .pricing-card.recommended::before {
+      height: 6px;
+    }
+
+    .recommend-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #fd7e14;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .price {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .currency {
+      font-size: 1.5rem;
+      color: #fd7e14;
+    }
+
+    .amount {
+      color: #fd7e14;
+    }
+
+    .period {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .plan-badge {
+      display: inline-block;
+      background: rgba(253, 126, 20, 0.1);
+      color: #fd7e14;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 30px;
+      border: 1px solid rgba(253, 126, 20, 0.2);
+    }
+
+    .feat {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 30px 0;
+    }
+
+    .feat li {
+      padding: 12px 0;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1rem;
+    }
+
+    .feat li i {
+      color: #fd7e14;
+      font-size: 16px;
+      width: 20px;
+      text-align: center;
+    }
+
+    .feat li.off {
+      color: #999;
+    }
+
+    .feat li.off i {
+      color: #999;
+    }
+
+    .pricing-actions {
+      margin-top: 30px;
+    }
+
+    .btn-fill {
+      background: #fd7e14;
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(253, 126, 20, 0.3);
+    }
+
+    .btn-fill:hover {
+      background: #e8690b;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(253, 126, 20, 0.4);
+    }
+
+    .btn-fill.large {
+      padding: 18px 40px;
+      font-size: 1.1rem;
+    }
+
+    .request-quote {
+      margin-top: 30px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .pricing-card.recommended {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <!-- Logo Section -->
+      <div class="nav-logo">
+        <img src="logo/zirveyenilogo.png" alt="Zirve Çözüm Logo" class="logo-img" />
+      </div>
+      
+      <!-- Navigation Links -->
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Ana Sayfa</a>
+        <div class="nav-dropdown">
+          <a href="#" class="nav-link dropdown-toggle">
+            Hizmetler
+            <i class="fas fa-chevron-down"></i>
+          </a>
+          <div class="dropdown-menu">
+            <a href="web-gelistirme.html" class="dropdown-item">
+              <i class="fas fa-code"></i>
+              <span>Web Geliştirme</span>
+            </a>
+            <a href="muhasebe-yazilimlari.html" class="dropdown-item">
+              <i class="fas fa-calculator"></i>
+              <span>Muhasebe Yazılımları</span>
+            </a>
+            <a href="mobil-uygulama.html" class="dropdown-item">
+              <i class="fas fa-mobile-alt"></i>
+              <span>Mobil Uygulama</span>
+            </a>
+            <a href="bulut-cozumleri.html" class="dropdown-item">
+              <i class="fas fa-cloud"></i>
+              <span>Bulut Çözümleri</span>
+            </a>
+            <a href="donanim-urunleri.html" class="dropdown-item">
+              <i class="fas fa-desktop"></i>
+              <span>Donanım Ürünleri</span>
+            </a>
+            <a href="siber-guvenlik.html" class="dropdown-item">
+              <i class="fas fa-shield-alt"></i>
+              <span>Siber Güvenlik</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="hizmetler.html" class="dropdown-item">
+              <i class="fas fa-th-large"></i>
+              <span>Tüm Hizmetler</span>
+            </a>
+          </div>
+        </div>
+        <a href="kariyer.html" class="nav-link">Kariyer</a>
+        <a href="portfolyo.html" class="nav-link">Portföy</a>
+        <a href="kurumsal.html" class="nav-link">Kurumsal</a>
+      </div>
+      
+      <!-- Right Side Elements -->
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+        </button>
+        <button class="contact-btn">İletişim <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Pricing Section -->
+  <section class="pricing-section">
+    <div class="pricing-container">
+      <div class="section-header">
+        <div class="section-badge">
+          <i class="fas fa-tags"></i>
+          <span>Fiyatlandırma</span>
+        </div>
+        <h2 class="section-title">
+          Web Geliştirme <span class="gradient-text">Paketleri</span>
+        </h2>
+        <p class="section-description">
+          İhtiyacınıza göre üç farklı paket: hızlı başlangıçtan ölçeklenebilir çözümlere.
+        </p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Temel Paket -->
+        <div class="pricing-card">
+          <div class="price"><span class="currency">₺</span><span class="amount">15.000</span> <span class="period">/ tek sefer</span></div>
+          <div class="plan-badge">Temel</div>
+          <ul class="feat">
+            <li><i class="fas fa-check"></i> 1 sayfa landing + iletişim</li>
+            <li><i class="fas fa-check"></i> Mobil uyumlu tasarım</li>
+            <li><i class="fas fa-check"></i> Temel SEO yapılandırması</li>
+            <li><i class="fas fa-check"></i> 1 hafta kurulum süresi</li>
+            <li class="off"><i class="fas fa-times"></i> Öncelikli destek</li>
+            <li class="off"><i class="fas fa-times"></i> Çoklu dil</li>
+            <li class="off"><i class="fas fa-times"></i> Gelişmiş analitik</li>
+            <li class="off"><i class="fas fa-times"></i> Özel entegrasyon</li>
+          </ul>
+          <div class="pricing-actions">
+            <button class="btn-fill">Başla</button>
+          </div>
+        </div>
+
+        <!-- Profesyonel Paket -->
+        <div class="pricing-card recommended">
+          <div class="recommend-badge">Önerilen</div>
+          <div class="price"><span class="currency">₺</span><span class="amount">25.000</span> <span class="period">/ tek sefer</span></div>
+          <div class="plan-badge">Profesyonel</div>
+          <ul class="feat">
+            <li><i class="fas fa-check"></i> 5+ sayfa kurumsal site</li>
+            <li><i class="fas fa-check"></i> Özel UI/UX tasarım</li>
+            <li><i class="fas fa-check"></i> Blog/İçerik yapısı</li>
+            <li><i class="fas fa-check"></i> Gelişmiş SEO & performans</li>
+            <li><i class="fas fa-check"></i> Formlar, harita, WhatsApp</li>
+            <li><i class="fas fa-check"></i> Öncelikli destek</li>
+            <li><i class="fas fa-check"></i> Google Analytics 4</li>
+            <li><i class="fas fa-check"></i> CDN & caching</li>
+          </ul>
+          <div class="pricing-actions">
+            <button class="btn-fill">Teklif Alın</button>
+          </div>
+        </div>
+
+        <!-- Premium Paket -->
+        <div class="pricing-card">
+          <div class="plan-badge">Premium</div>
+          <ul class="feat">
+            <li><i class="fas fa-check"></i> Özel web uygulaması</li>
+            <li><i class="fas fa-check"></i> CRM/ERP entegrasyonları</li>
+            <li><i class="fas fa-check"></i> Dashboard & raporlama</li>
+            <li><i class="fas fa-check"></i> Çoklu dil & içerik yönetimi</li>
+            <li><i class="fas fa-check"></i> Güvenlik denetimi (OWASP)</li>
+            <li><i class="fas fa-check"></i> SLA & bakım sözleşmesi</li>
+          </ul>
+          <div class="request-quote">
+            <button class="btn-fill large"><i class="fas fa-envelope-open-text"></i> Teklif Alın</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-main">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <img src="logo/zirveyenilogo.png" alt="Zirve Çözüm Logo" class="footer-logo-img" />
+            <h3>Zirve Çözüm</h3>
+          </div>
+          <p class="footer-description">
+            10+ yıllık deneyimimizle işletmenizin dijital dönüşümünde güvenilir partneriniz olmaya devam ediyoruz.
+          </p>
+          <div class="social-links">
+            <a href="#" class="social-link">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="social-link">
+              <i class="fab fa-youtube"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-section">
+          <h4 class="footer-title">Hizmetlerimiz</h4>
+          <ul class="footer-links">
+            <li><a href="#">Web Geliştirme</a></li>
+            <li><a href="#">Mobil Uygulama</a></li>
+            <li><a href="#">Muhasebe Yazılımları</a></li>
+            <li><a href="#">Bulut Çözümleri</a></li>
+            <li><a href="#">Donanım Ürünleri</a></li>
+            <li><a href="#">Siber Güvenlik</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4 class="footer-title">Şirket</h4>
+          <ul class="footer-links">
+            <li><a href="#">Hakkımızda</a></li>
+            <li><a href="#">Ekibimiz</a></li>
+            <li><a href="#">Kariyer</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Haberler</a></li>
+            <li><a href="#">SSS</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4 class="footer-title">İletişim</h4>
+          <div class="contact-info">
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Kültür, Kültür İş Mrk. altı no:3<br>72060 Batman Merkez/Batman</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <span>0552 780 40 93</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <span>info@zirvecozum.com</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-clock"></i>
+              <span>Pazartesi - Cuma: 09:00 - 18:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Newsletter Section -->
+      <div class="newsletter-section">
+        <div class="newsletter-content">
+          <h4>Güncel Kalın</h4>
+          <p>Teknoloji haberleri ve güncellemeler için bültenimize abone olun.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="E-posta adresiniz" class="newsletter-input">
+            <button class="newsletter-btn">
+              <i class="fas fa-paper-plane"></i>
+              Abone Ol
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <p>&copy; 2024 Zirve Çözüm. Tüm hakları saklıdır.</p>
+          <div class="footer-bottom-links">
+            <a href="#">Gizlilik Politikası</a>
+            <a href="#">Kullanım Şartları</a>
+            <a href="#">Çerez Politikası</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

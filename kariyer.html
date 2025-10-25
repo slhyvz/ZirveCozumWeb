@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kariyer - Zirve Çözüm</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* Hero Section */
+    .hero-section {
+      min-height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 80px 20px;
+      background: transparent;
+      transition: all 0.3s ease;
+    }
+
+    .hero-container {
+      max-width: 800px;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 25px;
+      line-height: 1.2;
+      transition: all 0.3s ease;
+    }
+
+    .hero-title .highlight {
+      color: #fd7e14;
+    }
+
+    .hero-text {
+      font-size: 1.25rem;
+      color: var(--text-secondary);
+      margin-bottom: 40px;
+      line-height: 1.6;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      transition: all 0.3s ease;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: #fd7e14;
+      color: white;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(253, 126, 20, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #e8690b;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(253, 126, 20, 0.4);
+    }
+
+    .btn-secondary {
+      background: var(--bg-primary);
+      color: #fd7e14;
+      padding: 15px 30px;
+      border: 2px solid #fd7e14;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #fd7e14;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Culture Section */
+    .culture-section {
+      padding: 80px 20px;
+      background: var(--bg-secondary);
+    }
+
+    .culture-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 50px;
+      transition: all 0.3s ease;
+    }
+
+    .culture-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .culture-card {
+      background: var(--bg-primary);
+      border-radius: 12px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      border: 1px solid rgba(253, 126, 20, 0.1);
+    }
+
+    .culture-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(253, 126, 20, 0.2);
+    }
+
+    .culture-icon {
+      width: 80px;
+      height: 80px;
+      background: #fd7e14;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 25px;
+      font-size: 2rem;
+      color: white;
+    }
+
+    .culture-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .culture-text {
+      color: var(--text-secondary);
+      line-height: 1.6;
+      transition: all 0.3s ease;
+    }
+
+    /* Jobs Section */
+    .jobs-section {
+      padding: 80px 20px;
+      background: var(--bg-primary);
+    }
+
+    .jobs-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .jobs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    .job-card {
+      background: var(--bg-secondary);
+      border-radius: 12px;
+      padding: 30px;
+      border: 1px solid rgba(253, 126, 20, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .job-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(253, 126, 20, 0.15);
+    }
+
+    .job-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .job-title {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .job-location {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.3s ease;
+    }
+
+    .job-type {
+      background: #fd7e14;
+      color: white;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .job-description {
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+      transition: all 0.3s ease;
+    }
+
+    .job-requirements {
+      list-style: none;
+      margin-bottom: 25px;
+    }
+
+    .job-requirements li {
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .job-requirements li::before {
+      content: '•';
+      color: #fd7e14;
+      font-weight: bold;
+    }
+
+    .job-btn {
+      background: #fd7e14;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .job-btn:hover {
+      background: #e8690b;
+      transform: translateY(-2px);
+    }
+
+    /* Benefits Section */
+    .benefits-section {
+      padding: 80px 20px;
+      background: var(--bg-secondary);
+    }
+
+    .benefits-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+    }
+
+    .benefit-item {
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .benefit-icon {
+      width: 60px;
+      height: 60px;
+      background: #fd7e14;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 1.5rem;
+      color: white;
+    }
+
+    .benefit-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .benefit-text {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      transition: all 0.3s ease;
+    }
+
+    /* Contact Section */
+    .contact-section {
+      padding: 80px 20px;
+      background: var(--bg-primary);
+    }
+
+    .contact-container {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .contact-text {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .contact-info {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-primary);
+      transition: all 0.3s ease;
+    }
+
+    .contact-item i {
+      color: #fd7e14;
+      font-size: 1.2rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+      .culture-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+      }
+
+      .culture-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .jobs-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .benefits-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .contact-info {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-logo">
+        <img src="logo/zirveyenilogo.png" alt="Zirve Çözüm Logo" class="logo-img" />
+      </div>
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">Ana Sayfa</a>
+        <div class="nav-dropdown">
+          <a href="#" class="nav-link dropdown-toggle">
+            Hizmetler
+            <i class="fas fa-chevron-down"></i>
+          </a>
+          <div class="dropdown-menu">
+            <a href="web-gelistirme.html" class="dropdown-item">
+              <i class="fas fa-code"></i>
+              <span>Web Geliştirme</span>
+            </a>
+            <a href="muhasebe-yazilimlari.html" class="dropdown-item">
+              <i class="fas fa-calculator"></i>
+              <span>Muhasebe Yazılımları</span>
+            </a>
+            <a href="mobil-uygulama.html" class="dropdown-item">
+              <i class="fas fa-mobile-alt"></i>
+              <span>Mobil Uygulama</span>
+            </a>
+            <a href="bulut-cozumleri.html" class="dropdown-item">
+              <i class="fas fa-cloud"></i>
+              <span>Bulut Çözümleri</span>
+            </a>
+            <a href="donanim-urunleri.html" class="dropdown-item">
+              <i class="fas fa-desktop"></i>
+              <span>Donanım Ürünleri</span>
+            </a>
+            <a href="siber-guvenlik.html" class="dropdown-item">
+              <i class="fas fa-shield-alt"></i>
+              <span>Siber Güvenlik</span>
+            </a>
+            <div class="dropdown-divider"></div>
+            <a href="hizmetler.html" class="dropdown-item">
+              <i class="fas fa-th-large"></i>
+              <span>Tüm Hizmetler</span>
+            </a>
+          </div>
+        </div>
+        <a href="kariyer.html" class="nav-link">Kariyer</a>
+        <a href="portfolyo.html" class="nav-link">Portföy</a>
+        <a href="kurumsal.html" class="nav-link">Kurumsal</a>
+      </div>
+      <div class="nav-right">
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fas fa-moon"></i>
+          <i class="fas fa-sun"></i>
+        </button>
+        <button class="contact-btn">İletişim <i class="fas fa-arrow-right"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-container">
+        <h1 class="hero-title">
+          Kariyerinizi <span class="highlight">Zirve</span>'ye Taşıyın
+        </h1>
+        
+        <p class="hero-text">
+          Teknoloji dünyasında fark yaratmak isteyen yetenekli profesyoneller arıyoruz. 
+          Zirve Çözüm ailesine katılarak geleceği şekillendirin.
+        </p>
+        
+        <div class="hero-buttons">
+          <a href="#jobs" class="btn-primary">
+            <i class="fas fa-briefcase"></i>
+            Açık Pozisyonlar
+          </a>
+          <a href="#contact" class="btn-secondary">
+            <i class="fas fa-envelope"></i>
+            İletişime Geçin
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Culture Section -->
+    <section class="culture-section">
+      <div class="culture-container">
+        <h2 class="section-title">Şirket Kültürümüz</h2>
+        
+        <div class="culture-grid">
+          <div class="culture-card">
+            <div class="culture-icon">
+              <i class="fas fa-lightbulb"></i>
+            </div>
+            <h3 class="culture-title">İnovasyon</h3>
+            <p class="culture-text">
+              Sürekli öğrenme ve yaratıcı çözümler geliştirme odaklı bir kültür. 
+              Her fikrin değerli olduğu bir ortamda çalışın.
+            </p>
+          </div>
+
+          <div class="culture-card">
+            <div class="culture-icon">
+              <i class="fas fa-users"></i>
+            </div>
+            <h3 class="culture-title">Takım Ruhu</h3>
+            <p class="culture-text">
+              Birlikte başarıya ulaşmanın keyfini yaşayın. 
+              Güçlü iletişim ve işbirliği ile projeleri hayata geçirin.
+            </p>
+          </div>
+
+          <div class="culture-card">
+            <div class="culture-icon">
+              <i class="fas fa-chart-line"></i>
+            </div>
+            <h3 class="culture-title">Sürekli Gelişim</h3>
+            <p class="culture-text">
+              Kariyerinizde ilerleme fırsatları ve sürekli eğitim programları. 
+              Potansiyelinizi maksimuma çıkarın.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Jobs Section -->
+    <section class="jobs-section" id="jobs">
+      <div class="jobs-container">
+        <h2 class="section-title">Açık Pozisyonlar</h2>
+        
+        <div class="jobs-grid">
+          <div class="job-card">
+            <div class="job-header">
+              <div>
+                <h3 class="job-title">Senior Frontend Developer</h3>
+                <div class="job-location">
+                  <i class="fas fa-map-marker-alt"></i>
+                  Ankara, Türkiye
+                </div>
+              </div>
+              <span class="job-type">Tam Zamanlı</span>
+            </div>
+            <p class="job-description">
+              Modern web teknolojileri ile kullanıcı dostu arayüzler geliştirecek, 
+              deneyimli frontend geliştiricisi arıyoruz.
+            </p>
+            <ul class="job-requirements">
+              <li>5+ yıl React/Vue.js deneyimi</li>
+              <li>TypeScript ve modern JavaScript</li>
+              <li>Responsive tasarım deneyimi</li>
+              <li>Git ve agile metodolojiler</li>
+            </ul>
+            <a href="#" class="job-btn">
+              <i class="fas fa-paper-plane"></i>
+              Başvur
+            </a>
+          </div>
+
+          <div class="job-card">
+            <div class="job-header">
+              <div>
+                <h3 class="job-title">Backend Developer</h3>
+                <div class="job-location">
+                  <i class="fas fa-map-marker-alt"></i>
+                  İstanbul, Türkiye
+                </div>
+              </div>
+              <span class="job-type">Tam Zamanlı</span>
+            </div>
+            <p class="job-description">
+              Güçlü backend sistemleri geliştirecek, veritabanı yönetimi ve 
+              API tasarımında uzmanlaşmış developer arıyoruz.
+            </p>
+            <ul class="job-requirements">
+              <li>3+ yıl Node.js/Python deneyimi</li>
+              <li>PostgreSQL/MongoDB deneyimi</li>
+              <li>RESTful API tasarımı</li>
+              <li>Mikroservis mimarisi</li>
+            </ul>
+            <a href="#" class="job-btn">
+              <i class="fas fa-paper-plane"></i>
+              Başvur
+            </a>
+          </div>
+
+          <div class="job-card">
+            <div class="job-header">
+              <div>
+                <h3 class="job-title">UI/UX Designer</h3>
+                <div class="job-location">
+                  <i class="fas fa-map-marker-alt"></i>
+                  Ankara, Türkiye
+                </div>
+              </div>
+              <span class="job-type">Tam Zamanlı</span>
+            </div>
+            <p class="job-description">
+              Kullanıcı deneyimini ön planda tutan, yaratıcı ve kullanıcı dostu 
+              tasarımlar geliştirecek designer arıyoruz.
+            </p>
+            <ul class="job-requirements">
+              <li>3+ yıl UI/UX tasarım deneyimi</li>
+              <li>Figma, Sketch, Adobe XD</li>
+              <li>Kullanıcı araştırması</li>
+              <li>Prototip oluşturma</li>
+            </ul>
+            <a href="#" class="job-btn">
+              <i class="fas fa-paper-plane"></i>
+              Başvur
+            </a>
+          </div>
+
+          <div class="job-card">
+            <div class="job-header">
+              <div>
+                <h3 class="job-title">DevOps Engineer</h3>
+                <div class="job-location">
+                  <i class="fas fa-map-marker-alt"></i>
+                  Uzaktan Çalışma
+                </div>
+              </div>
+              <span class="job-type">Tam Zamanlı</span>
+            </div>
+            <p class="job-description">
+              CI/CD süreçleri, container teknolojileri ve cloud altyapısı 
+              yönetiminde deneyimli DevOps mühendisi arıyoruz.
+            </p>
+            <ul class="job-requirements">
+              <li>Docker, Kubernetes deneyimi</li>
+              <li>AWS/Azure cloud platformları</li>
+              <li>Jenkins, GitLab CI/CD</li>
+              <li>Linux sistem yönetimi</li>
+            </ul>
+            <a href="#" class="job-btn">
+              <i class="fas fa-paper-plane"></i>
+              Başvur
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+      <div class="benefits-container">
+        <h2 class="section-title">Çalışan Avantajları</h2>
+        
+        <div class="benefits-grid">
+          <div class="benefit-item">
+            <div class="benefit-icon">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h3 class="benefit-title">Eğitim Desteği</h3>
+            <p class="benefit-text">Sürekli öğrenme için eğitim bütçesi ve online kurs desteği</p>
+          </div>
+
+          <div class="benefit-item">
+            <div class="benefit-icon">
+              <i class="fas fa-heart"></i>
+            </div>
+            <h3 class="benefit-title">Sağlık Sigortası</h3>
+            <p class="benefit-text">Kapsamlı özel sağlık sigortası ve check-up desteği</p>
+          </div>
+
+          <div class="benefit-item">
+            <div class="benefit-icon">
+              <i class="fas fa-home"></i>
+            </div>
+            <h3 class="benefit-title">Esnek Çalışma</h3>
+            <p class="benefit-text">Hibrit çalışma modeli ve esnek mesai saatleri</p>
+          </div>
+
+          <div class="benefit-item">
+            <div class="benefit-icon">
+              <i class="fas fa-gift"></i>
+            </div>
+            <h3 class="benefit-title">Performans Bonusu</h3>
+            <p class="benefit-text">Yıllık performans değerlendirmesi ve bonus sistemi</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+      <div class="contact-container">
+        <h2 class="section-title">Bizimle İletişime Geçin</h2>
+        
+        <p class="contact-text">
+          Açık pozisyonlar hakkında detaylı bilgi almak veya özgeçmişinizi göndermek için 
+          bizimle iletişime geçebilirsiniz.
+        </p>
+        
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fas fa-envelope"></i>
+            <span>kariyer@zirvecozum.com</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone"></i>
+            <span>0552 780 40 93</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <span>Kültür, Kültür İş Mrk. altı no:3, 72060 Batman Merkez/Batman</span>
+          </div>
+        </div>
+        
+        <a href="mailto:kariyer@zirvecozum.com" class="btn-primary">
+          <i class="fas fa-envelope"></i>
+          E-posta Gönder
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-main">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <img src="logo/zirveyenilogo.png" alt="Zirve Çözüm Logo" class="footer-logo-img" />
+            <h3>Zirve Çözüm</h3>
+          </div>
+          <p class="footer-description">10+ yıllık deneyimimizle işletmenizin dijital dönüşümünde güvenilir partneriniz olmaya devam ediyoruz.</p>
+          <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-section">
+          <h4 class="footer-title">Hizmetlerimiz</h4>
+          <ul class="footer-links">
+            <li><a href="#">Web Geliştirme</a></li>
+            <li><a href="#">Mobil Uygulama</a></li>
+            <li><a href="#">Muhasebe Yazılımları</a></li>
+            <li><a href="#">Bulut Çözümleri</a></li>
+            <li><a href="#">Donanım Ürünleri</a></li>
+            <li><a href="#">Siber Güvenlik</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4 class="footer-title">Şirket</h4>
+          <ul class="footer-links">
+            <li><a href="#">Hakkımızda</a></li>
+            <li><a href="#">Ekibimiz</a></li>
+            <li><a href="#">Kariyer</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Haberler</a></li>
+            <li><a href="#">SSS</a></li>
+          </ul>
+        </div>
+        <div class="footer-section">
+          <h4 class="footer-title">İletişim</h4>
+          <div class="contact-info">
+            <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Kültür, Kültür İş Mrk. altı no:3<br />72060 Batman Merkez/Batman</span></div>
+            <div class="contact-item"><i class="fas fa-phone"></i><span>0552 780 40 93</span></div>
+            <div class="contact-item"><i class="fas fa-envelope"></i><span>info@zirvecozum.com</span></div>
+            <div class="contact-item"><i class="fas fa-clock"></i><span>Pazartesi - Cuma: 09:00 - 18:00</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="newsletter-section">
+        <div class="newsletter-content">
+          <h4>Güncel Kalın</h4>
+          <p>Teknoloji haberleri ve güncellemeler için bültenimize abone olun.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="E-posta adresiniz" class="newsletter-input" />
+            <button class="newsletter-btn"><i class="fas fa-paper-plane"></i> Abone Ol</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <p>&copy; 2024 Zirve Çözüm. Tüm hakları saklıdır.</p>
+          <div class="footer-bottom-links">
+            <a href="#">Gizlilik Politikası</a>
+            <a href="#">Kullanım Şartları</a>
+            <a href="#">Çerez Politikası</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
